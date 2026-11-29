@@ -7,6 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { resetAuthorizedCache } from "@/utils/IdbUtils";
 import { isSignInPath } from "@/utils/SignInUtils";
 import { useWorkspaceArrival } from "@/stores/workspaceArrival";
+import { useTikTokReply } from "@/stores/useTikTokReply";
 
 /**
  * Hook to manage authentication state
@@ -31,6 +32,8 @@ export function useAuth() {
       const loggedUser = useBoundStore.getState().ui.user;
 
       const user = session?.user ?? null;
+      if (!user || loggedUser?.id !== user.id)
+        useTikTokReply.getState().setTarget(null);
       if (
         !loggedUser &&
         user &&

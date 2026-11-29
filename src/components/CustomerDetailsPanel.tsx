@@ -211,7 +211,13 @@ export default function CustomerDetailsPanel({
             <div className="mb-5 grid gap-2">
               <ReadOnlyDetail
                 icon={<Phone className="h-4 w-4" />}
-                label={service === "instagram" ? "Instagram" : "WhatsApp"}
+                label={
+                  service === "tiktok"
+                    ? "TikTok"
+                    : service === "instagram"
+                      ? "Instagram"
+                      : "WhatsApp"
+                }
                 value={displayAddress}
               />
               <ReadOnlyDetail

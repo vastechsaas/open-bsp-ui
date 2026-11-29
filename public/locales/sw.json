@@ -2064,5 +2064,16 @@
   "El inicio y el horario diario usan esta zona. El cupo usa la zona definida por Super Admin.": "Mwanzo na saa za kila siku hutumia ukanda huu. Bajeti hutumia ukanda uliowekwa na Super Admin.",
   "La campaña continúa en el próximo horario permitido hasta procesar todos los destinatarios. Los límites los define Super Admin.": "Kampeni huendelea wakati unaofuata unaoruhusiwa hadi wapokeaji wote wachakatwe. Super Admin huweka viwango vya utumaji.",
   "Al guardar este borrador se eliminarán su vencimiento y velocidad personalizados. Usará los límites de la organización.": "Kuhifadhi rasimu hii huondoa muda wake wa mwisho na kasi maalum. Itatumia viwango vya shirika.",
-  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "Bajeti ikiisha, utumaji husubiri na kuendelea kiotomatiki saa na viwango vikiruhusu."
+  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "Bajeti ikiisha, utumaji husubiri na kuendelea kiotomatiki saa na viwango vikiruhusu.",
+  "¿Desconectar esta cuenta de TikTok?": "Kata muunganisho wa akaunti hii ya TikTok?",
+  "Conectá una cuenta de empresa de TikTok para recibir mensajes y responder desde el Centro de chat. La disponibilidad depende de los permisos aprobados por TikTok.": "Unganisha akaunti ya biashara ya TikTok ili kupokea na kujibu ujumbe katika Kituo cha Gumzo. Upatikanaji hutegemea ruhusa zilizoidhinishwa na TikTok.",
+  "No se pudo completar la operación de TikTok. Revisá la conexión y reintentá.": "Operesheni ya TikTok haikukamilika. Kagua muunganisho na ujaribu tena.",
+  "Conectar TikTok": "Unganisha TikTok",
+  "Conectando TikTok…": "Inaunganisha TikTok…",
+  "Respuesta pública en TikTok": "Jibu la umma kwenye TikTok",
+  "TikTok: hasta 10 respuestas por mensaje recibido, dentro de 48 horas.": "TikTok: hadi majibu 10 baada ya ujumbe unaoingia, ndani ya saa 48.",
+  "TikTok permite responder durante 48 horas desde el último mensaje recibido.": "TikTok inaruhusu majibu ndani ya saa 48 baada ya ujumbe wa mwisho kupokelewa.",
+  "Comentario público de TikTok": "Maoni ya umma ya TikTok",
+  "Responder públicamente": "Jibu hadharani",
+  "TikTok admite imágenes JPG o PNG de hasta 3 MB, sin texto adjunto.": "TikTok inakubali picha za JPG au PNG hadi MB 3, bila maelezo."
 }

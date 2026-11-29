@@ -148,6 +148,15 @@ const FilePreviewer = () => {
     if (!activeConvId || !conv || !drafts) {
       return;
     }
+    if (
+      conv.service === "tiktok" &&
+      drafts.some(
+        (draft) =>
+          !["image/jpeg", "image/png"].includes(draft.file.type) ||
+          draft.file.size > 3 * 1024 * 1024,
+      )
+    )
+      return;
 
     // If the conv has the `updated_at` unset, it means it has not been pushed to the DB yet.
     !conv.updated_at && (await pushConversationToDb(conv));
@@ -172,7 +181,7 @@ const FilePreviewer = () => {
             name: draft.file.name,
             size: draft.file.size,
           },
-          text: draft.caption, // caption
+          text: conv.service === "tiktok" ? undefined : draft.caption, // TikTok sends images without captions.
         },
         agentId,
         draft.file,
@@ -251,44 +260,51 @@ const FilePreviewer = () => {
         </div>
 
         {/* Caption input */}
-        <div className="shrink-0 py-[8px] mx-[80px] flex justify-center items-center">
-          <div className="relative grow max-w-[650px]">
-            <div
-              ref={editableDiv}
-              contentEditable
-              className="w-full py-[10px] px-[16px] bg-incoming-chat-bubble rounded-lg outline-none max-h-20 overflow-y-auto text-[17px] leading-[24px] break-words"
-              onInput={(event) => {
-                if (!(event.target instanceof Element)) {
-                  return;
-                }
-
-                setConversationFileDraftCaption(
-                  activeConvId,
-                  previewIndex,
-                  htmlToMarkdown(event.currentTarget.innerHTML),
-                );
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && event.ctrlKey) {
-                  // toggle("sendAsContact") is handled at window level, nonetheless this
-                  // no-op block prevents from sending the message when pressing ctrl+enter
-                } else if (event.key === "Enter" && !event.shiftKey) {
-                  event.preventDefault();
-                  sendMediaMessages();
-                }
-              }}
-            />
-            {!previewDraft.caption && (
-              <div
-                className="absolute top-[10px] left-[16px] text-[17px] leading-[24px] text-muted-foreground pointer-events-none"
-                onClick={() => editableDiv.current?.focus()}
-              >
-                {t("Escribe un mensaje")}
-              </div>
+        {conv?.service === "tiktok" ? (
+          <p className="px-4 py-2 text-center text-sm text-muted-foreground">
+            {t(
+              "TikTok admite imágenes JPG o PNG de hasta 3 MB, sin texto adjunto.",
             )}
-          </div>
-        </div>
+          </p>
+        ) : (
+          <div className="shrink-0 py-[8px] mx-[80px] flex justify-center items-center">
+            <div className="relative grow max-w-[650px]">
+              <div
+                ref={editableDiv}
+                contentEditable
+                className="w-full py-[10px] px-[16px] bg-incoming-chat-bubble rounded-lg outline-none max-h-20 overflow-y-auto text-[17px] leading-[24px] break-words"
+                onInput={(event) => {
+                  if (!(event.target instanceof Element)) {
+                    return;
+                  }
 
+                  setConversationFileDraftCaption(
+                    activeConvId,
+                    previewIndex,
+                    htmlToMarkdown(event.currentTarget.innerHTML),
+                  );
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && event.ctrlKey) {
+                    // toggle("sendAsContact") is handled at window level, nonetheless this
+                    // no-op block prevents from sending the message when pressing ctrl+enter
+                  } else if (event.key === "Enter" && !event.shiftKey) {
+                    event.preventDefault();
+                    sendMediaMessages();
+                  }
+                }}
+              />
+              {!previewDraft.caption && (
+                <div
+                  className="absolute top-[10px] left-[16px] text-[17px] leading-[24px] text-muted-foreground pointer-events-none"
+                  onClick={() => editableDiv.current?.focus()}
+                >
+                  {t("Escribe un mensaje")}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
         {/* Carousel */}
         <div className="flex justify-between items-center mx-[16px] py-[16px]">
           {/* Files */}
@@ -341,7 +357,9 @@ const FilePreviewer = () => {
                   ref={fileInput}
                   type="file"
                   multiple={true}
-                  accept="*/*"
+                  accept={
+                    conv?.service === "tiktok" ? "image/jpeg,image/png" : "*/*"
+                  }
                   className="hidden"
                   onChange={(event) => {
                     addFiles(event.target.files);
@@ -361,7 +379,15 @@ const FilePreviewer = () => {
           <div className="mx-4 mt-1">
             <button
               onClick={sendMediaMessages}
-              className="h-[60px] w-[60px] bg-primary rounded-full flex justify-center items-center cursor-pointer shadow-lg"
+              disabled={
+                conv?.service === "tiktok" &&
+                drafts.some(
+                  (draft) =>
+                    !["image/jpeg", "image/png"].includes(draft.file.type) ||
+                    draft.file.size > 3 * 1024 * 1024,
+                )
+              }
+              className="h-[60px] w-[60px] bg-primary rounded-full flex justify-center items-center cursor-pointer shadow-lg disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <svg
                 className={

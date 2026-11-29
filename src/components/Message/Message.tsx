@@ -26,6 +26,8 @@ import { ExternalLink, MessageCircleReply, Phone } from "lucide-react";
 import { normalizeStructuredMessage } from "@/utils/MessageDisplayUtils";
 import { isPrivateNote } from "@/utils/PrivateNoteUtils";
 import { StructuredMessageRenderer } from "./interactive/StructuredMessageRenderer";
+import { useTikTokReply } from "@/stores/useTikTokReply";
+import useBoundStore from "@/stores/useBoundStore";
 
 export type MessageActionButton = {
   text: string;
@@ -489,6 +491,32 @@ export default function Message(props: UIMessage & { message: MessageRow }) {
           }
           fixedWidth={fixedWidth}
         />
+        {props.message.service === "tiktok" &&
+          "tiktok_comment" in props.message.content &&
+          props.message.content.tiktok_comment && (
+            <div className="px-2 pb-2 text-xs text-muted-foreground">
+              <span>{t("Comentario público de TikTok")}</span>
+              {props.message.direction === "incoming" &&
+                props.message.external_id && (
+                  <button
+                    className="ml-3 text-primary underline"
+                    type="button"
+                    onClick={() => {
+                      const ui = useBoundStore.getState().ui;
+                      if (ui.activeOrgId && ui.user?.id)
+                        useTikTokReply.getState().setTarget({
+                          organizationId: ui.activeOrgId,
+                          userId: ui.user.id,
+                          conversationId: props.message.conversation_id,
+                          externalId: props.message.external_id!,
+                        });
+                    }}
+                  >
+                    {t("Responder públicamente")}
+                  </button>
+                )}
+            </div>
+          )}
       </>
     );
     text = true;

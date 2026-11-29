@@ -22,6 +22,7 @@ import { Route as PlatformOrganizationsRouteImport } from './routes/platform/org
 import { Route as PlatformOnboardingRouteImport } from './routes/platform/onboarding'
 import { Route as PlatformOrganizationIdRouteImport } from './routes/platform/$organizationId'
 import { Route as OnboardSetPasswordRouteImport } from './routes/onboard/set-password'
+import { Route as OauthTiktokRouteImport } from './routes/oauth/tiktok'
 import { Route as OauthInstagramRouteImport } from './routes/oauth/instagram'
 import { Route as OauthCallbackRouteImport } from './routes/oauth/callback'
 import { Route as LoginEmailRouteImport } from './routes/login_.email'
@@ -78,6 +79,7 @@ import { Route as AuthSettingsOrganizationIndexRouteImport } from './routes/_aut
 import { Route as AuthSettingsMembersIndexRouteImport } from './routes/_auth/settings/members/index'
 import { Route as AuthSettingsApiKeysIndexRouteImport } from './routes/_auth/settings/api-keys/index'
 import { Route as AuthIntegrationsWhatsappIndexRouteImport } from './routes/_auth/integrations/whatsapp/index'
+import { Route as AuthIntegrationsTiktokIndexRouteImport } from './routes/_auth/integrations/tiktok/index'
 import { Route as AuthIntegrationsInstagramIndexRouteImport } from './routes/_auth/integrations/instagram/index'
 import { Route as PlatformOrganizationIdWabaHealthPhoneNumberIdRouteImport } from './routes/platform/$organizationId/waba-health/$phoneNumberId'
 import { Route as AuthTemplatesTemplateIdEditRouteImport } from './routes/_auth/templates/$templateId_.edit'
@@ -168,6 +170,11 @@ const PlatformOrganizationIdRoute = PlatformOrganizationIdRouteImport.update({
 const OnboardSetPasswordRoute = OnboardSetPasswordRouteImport.update({
   id: '/onboard/set-password',
   path: '/onboard/set-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthTiktokRoute = OauthTiktokRouteImport.update({
+  id: '/oauth/tiktok',
+  path: '/oauth/tiktok',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OauthInstagramRoute = OauthInstagramRouteImport.update({
@@ -471,6 +478,12 @@ const AuthIntegrationsWhatsappIndexRoute =
     path: '/integrations/whatsapp/',
     getParentRoute: () => AuthRoute,
   } as any)
+const AuthIntegrationsTiktokIndexRoute =
+  AuthIntegrationsTiktokIndexRouteImport.update({
+    id: '/integrations/tiktok/',
+    path: '/integrations/tiktok/',
+    getParentRoute: () => AuthRoute,
+  } as any)
 const AuthIntegrationsInstagramIndexRoute =
   AuthIntegrationsInstagramIndexRouteImport.update({
     id: '/integrations/instagram/',
@@ -646,6 +659,7 @@ export interface FileRoutesByFullPath {
   '/login/email': typeof LoginEmailRoute
   '/oauth/callback': typeof OauthCallbackRoute
   '/oauth/instagram': typeof OauthInstagramRoute
+  '/oauth/tiktok': typeof OauthTiktokRoute
   '/onboard/set-password': typeof OnboardSetPasswordRoute
   '/platform/$organizationId': typeof PlatformOrganizationIdRouteWithChildren
   '/platform/onboarding': typeof PlatformOnboardingRoute
@@ -709,6 +723,7 @@ export interface FileRoutesByFullPath {
   '/templates/$templateId/edit': typeof AuthTemplatesTemplateIdEditRoute
   '/platform/$organizationId/waba-health/$phoneNumberId': typeof PlatformOrganizationIdWabaHealthPhoneNumberIdRoute
   '/integrations/instagram': typeof AuthIntegrationsInstagramIndexRoute
+  '/integrations/tiktok': typeof AuthIntegrationsTiktokIndexRoute
   '/integrations/whatsapp': typeof AuthIntegrationsWhatsappIndexRoute
   '/settings/api-keys': typeof AuthSettingsApiKeysIndexRoute
   '/settings/members': typeof AuthSettingsMembersIndexRoute
@@ -740,6 +755,7 @@ export interface FileRoutesByTo {
   '/login/email': typeof LoginEmailRoute
   '/oauth/callback': typeof OauthCallbackRoute
   '/oauth/instagram': typeof OauthInstagramRoute
+  '/oauth/tiktok': typeof OauthTiktokRoute
   '/onboard/set-password': typeof OnboardSetPasswordRoute
   '/platform/onboarding': typeof PlatformOnboardingRoute
   '/platform/organizations': typeof PlatformOrganizationsRoute
@@ -801,6 +817,7 @@ export interface FileRoutesByTo {
   '/templates/$templateId/edit': typeof AuthTemplatesTemplateIdEditRoute
   '/platform/$organizationId/waba-health/$phoneNumberId': typeof PlatformOrganizationIdWabaHealthPhoneNumberIdRoute
   '/integrations/instagram': typeof AuthIntegrationsInstagramIndexRoute
+  '/integrations/tiktok': typeof AuthIntegrationsTiktokIndexRoute
   '/integrations/whatsapp': typeof AuthIntegrationsWhatsappIndexRoute
   '/settings/api-keys': typeof AuthSettingsApiKeysIndexRoute
   '/settings/members': typeof AuthSettingsMembersIndexRoute
@@ -837,6 +854,7 @@ export interface FileRoutesById {
   '/login_/email': typeof LoginEmailRoute
   '/oauth/callback': typeof OauthCallbackRoute
   '/oauth/instagram': typeof OauthInstagramRoute
+  '/oauth/tiktok': typeof OauthTiktokRoute
   '/onboard/set-password': typeof OnboardSetPasswordRoute
   '/platform/$organizationId': typeof PlatformOrganizationIdRouteWithChildren
   '/platform/onboarding': typeof PlatformOnboardingRoute
@@ -900,6 +918,7 @@ export interface FileRoutesById {
   '/_auth/templates/$templateId_/edit': typeof AuthTemplatesTemplateIdEditRoute
   '/platform/$organizationId/waba-health/$phoneNumberId': typeof PlatformOrganizationIdWabaHealthPhoneNumberIdRoute
   '/_auth/integrations/instagram/': typeof AuthIntegrationsInstagramIndexRoute
+  '/_auth/integrations/tiktok/': typeof AuthIntegrationsTiktokIndexRoute
   '/_auth/integrations/whatsapp/': typeof AuthIntegrationsWhatsappIndexRoute
   '/_auth/settings/api-keys/': typeof AuthSettingsApiKeysIndexRoute
   '/_auth/settings/members/': typeof AuthSettingsMembersIndexRoute
@@ -936,6 +955,7 @@ export interface FileRouteTypes {
     | '/login/email'
     | '/oauth/callback'
     | '/oauth/instagram'
+    | '/oauth/tiktok'
     | '/onboard/set-password'
     | '/platform/$organizationId'
     | '/platform/onboarding'
@@ -999,6 +1019,7 @@ export interface FileRouteTypes {
     | '/templates/$templateId/edit'
     | '/platform/$organizationId/waba-health/$phoneNumberId'
     | '/integrations/instagram'
+    | '/integrations/tiktok'
     | '/integrations/whatsapp'
     | '/settings/api-keys'
     | '/settings/members'
@@ -1030,6 +1051,7 @@ export interface FileRouteTypes {
     | '/login/email'
     | '/oauth/callback'
     | '/oauth/instagram'
+    | '/oauth/tiktok'
     | '/onboard/set-password'
     | '/platform/onboarding'
     | '/platform/organizations'
@@ -1091,6 +1113,7 @@ export interface FileRouteTypes {
     | '/templates/$templateId/edit'
     | '/platform/$organizationId/waba-health/$phoneNumberId'
     | '/integrations/instagram'
+    | '/integrations/tiktok'
     | '/integrations/whatsapp'
     | '/settings/api-keys'
     | '/settings/members'
@@ -1126,6 +1149,7 @@ export interface FileRouteTypes {
     | '/login_/email'
     | '/oauth/callback'
     | '/oauth/instagram'
+    | '/oauth/tiktok'
     | '/onboard/set-password'
     | '/platform/$organizationId'
     | '/platform/onboarding'
@@ -1189,6 +1213,7 @@ export interface FileRouteTypes {
     | '/_auth/templates/$templateId_/edit'
     | '/platform/$organizationId/waba-health/$phoneNumberId'
     | '/_auth/integrations/instagram/'
+    | '/_auth/integrations/tiktok/'
     | '/_auth/integrations/whatsapp/'
     | '/_auth/settings/api-keys/'
     | '/_auth/settings/members/'
@@ -1220,6 +1245,7 @@ export interface RootRouteChildren {
   LoginEmailRoute: typeof LoginEmailRoute
   OauthCallbackRoute: typeof OauthCallbackRoute
   OauthInstagramRoute: typeof OauthInstagramRoute
+  OauthTiktokRoute: typeof OauthTiktokRoute
   OnboardSetPasswordRoute: typeof OnboardSetPasswordRoute
   OnboardInstagramTokenRoute: typeof OnboardInstagramTokenRoute
   OnboardInstagramCallbackRoute: typeof OnboardInstagramCallbackRoute
@@ -1317,6 +1343,13 @@ declare module '@tanstack/react-router' {
       path: '/onboard/set-password'
       fullPath: '/onboard/set-password'
       preLoaderRoute: typeof OnboardSetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/tiktok': {
+      id: '/oauth/tiktok'
+      path: '/oauth/tiktok'
+      fullPath: '/oauth/tiktok'
+      preLoaderRoute: typeof OauthTiktokRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oauth/instagram': {
@@ -1711,6 +1744,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthIntegrationsWhatsappIndexRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/integrations/tiktok/': {
+      id: '/_auth/integrations/tiktok/'
+      path: '/integrations/tiktok'
+      fullPath: '/integrations/tiktok'
+      preLoaderRoute: typeof AuthIntegrationsTiktokIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/integrations/instagram/': {
       id: '/_auth/integrations/instagram/'
       path: '/integrations/instagram'
@@ -1998,6 +2038,7 @@ interface AuthRouteChildren {
   AuthIntegrationsWhatsappNewRoute: typeof AuthIntegrationsWhatsappNewRoute
   AuthTemplatesTemplateIdEditRoute: typeof AuthTemplatesTemplateIdEditRoute
   AuthIntegrationsInstagramIndexRoute: typeof AuthIntegrationsInstagramIndexRoute
+  AuthIntegrationsTiktokIndexRoute: typeof AuthIntegrationsTiktokIndexRoute
   AuthIntegrationsWhatsappIndexRoute: typeof AuthIntegrationsWhatsappIndexRoute
   AuthIntegrationsInstagramOnboardingTokenIdRoute: typeof AuthIntegrationsInstagramOnboardingTokenIdRoute
   AuthIntegrationsInstagramOnboardingNewRoute: typeof AuthIntegrationsInstagramOnboardingNewRoute
@@ -2045,6 +2086,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthIntegrationsWhatsappNewRoute: AuthIntegrationsWhatsappNewRoute,
   AuthTemplatesTemplateIdEditRoute: AuthTemplatesTemplateIdEditRoute,
   AuthIntegrationsInstagramIndexRoute: AuthIntegrationsInstagramIndexRoute,
+  AuthIntegrationsTiktokIndexRoute: AuthIntegrationsTiktokIndexRoute,
   AuthIntegrationsWhatsappIndexRoute: AuthIntegrationsWhatsappIndexRoute,
   AuthIntegrationsInstagramOnboardingTokenIdRoute:
     AuthIntegrationsInstagramOnboardingTokenIdRoute,
@@ -2160,6 +2202,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginEmailRoute: LoginEmailRoute,
   OauthCallbackRoute: OauthCallbackRoute,
   OauthInstagramRoute: OauthInstagramRoute,
+  OauthTiktokRoute: OauthTiktokRoute,
   OnboardSetPasswordRoute: OnboardSetPasswordRoute,
   OnboardInstagramTokenRoute: OnboardInstagramTokenRoute,
   OnboardInstagramCallbackRoute: OnboardInstagramCallbackRoute,

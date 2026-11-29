@@ -20,7 +20,7 @@ export type ContactListRow =
   Database["public"]["Functions"]["list_contacts_page"]["Returns"][number];
 
 export type ContactListAddress = {
-  service: "whatsapp" | "instagram" | "local";
+  service: "whatsapp" | "instagram" | "tiktok" | "local";
   address: string;
   raw_address: string;
   name?: string | null;

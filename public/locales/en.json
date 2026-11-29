@@ -2090,5 +2090,16 @@
   "El inicio y el horario diario usan esta zona. El cupo usa la zona definida por Super Admin.": "The start and daily sending hours use this time zone. The budget uses the time zone set by Super Admin.",
   "La campaña continúa en el próximo horario permitido hasta procesar todos los destinatarios. Los límites los define Super Admin.": "The campaign continues during the next allowed window until all recipients are processed. Super Admin sets the sending limits.",
   "Al guardar este borrador se eliminarán su vencimiento y velocidad personalizados. Usará los límites de la organización.": "Saving this draft removes its previous deadline and custom speed. It will use the organization's limits.",
-  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "When the budget is exhausted, sending waits and resumes automatically when the hours and limits allow."
+  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "When the budget is exhausted, sending waits and resumes automatically when the hours and limits allow.",
+  "¿Desconectar esta cuenta de TikTok?": "Disconnect this TikTok account?",
+  "Conectá una cuenta de empresa de TikTok para recibir mensajes y responder desde el Centro de chat. La disponibilidad depende de los permisos aprobados por TikTok.": "Connect a TikTok business account to receive messages and reply from Chat Center. Availability depends on permissions approved by TikTok.",
+  "No se pudo completar la operación de TikTok. Revisá la conexión y reintentá.": "The TikTok operation could not be completed. Check the connection and try again.",
+  "Conectar TikTok": "Connect TikTok",
+  "Conectando TikTok…": "Connecting TikTok…",
+  "Respuesta pública en TikTok": "Public reply on TikTok",
+  "TikTok: hasta 10 respuestas por mensaje recibido, dentro de 48 horas.": "TikTok: up to 10 replies after an incoming message, within 48 hours.",
+  "TikTok permite responder durante 48 horas desde el último mensaje recibido.": "TikTok allows replies within 48 hours of the last incoming message.",
+  "Comentario público de TikTok": "Public TikTok comment",
+  "Responder públicamente": "Reply publicly",
+  "TikTok admite imágenes JPG o PNG de hasta 3 MB, sin texto adjunto.": "TikTok supports JPG or PNG images up to 3 MB, without a caption."
 }

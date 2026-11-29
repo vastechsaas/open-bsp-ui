@@ -17,7 +17,7 @@ import localizedFormat from "dayjs/plugin/localizedFormat";
 dayjs.extend(localizedFormat);
 import { TickContext } from "@/contexts/useTick";
 import { useTranslation } from "@/hooks/useTranslation";
-import { AtSign, Pause } from "lucide-react";
+import { AtSign, Pause, Music2 } from "lucide-react";
 import { mediaCategory } from "./Message/media";
 
 import { useCurrentAgent, useCurrentAgents } from "@/queries/useAgents";
@@ -362,7 +362,9 @@ export default function ChatListItem({
               />
               {conversation.service !== "local" && (
                 <div className="absolute -bottom-[1px] -right-[1px] rounded-full bg-background p-[1px] leading-none">
-                  {conversation.service === "instagram" ? (
+                  {conversation.service === "tiktok" ? (
+                    <Music2 size={14} />
+                  ) : conversation.service === "instagram" ? (
                     <InstagramOutlined
                       style={{ fontSize: "14px", color: "#E1306C" }}
                     />

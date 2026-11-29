@@ -37,6 +37,7 @@ import {
 import VoiceRecorder from "./VoiceRecorder";
 import { useNodeConversationLifecycle } from "@/queries/useChatbotFlows";
 import { nodeHumanSendingBlocked } from "@/utils/NodeConversationUtils";
+import { useTikTokReply } from "@/stores/useTikTokReply";
 
 function TemplateVarInput({
   placeholder,
@@ -154,6 +155,13 @@ export default function ChatFooter() {
   const { translate: t, currentLanguage } = useTranslation();
 
   const tick = useContext(TickContext); // one-minute ticks
+  const tikTokTarget = useTikTokReply((state) => state.target);
+  const tikTokReply =
+    tikTokTarget?.conversationId === activeConvId &&
+    tikTokTarget.organizationId === useBoundStore.getState().ui.activeOrgId &&
+    tikTokTarget.userId === useBoundStore.getState().ui.user?.id
+      ? tikTokTarget
+      : null;
 
   const mostRecentIncoming: MessageRow | undefined = useBoundStore((store) => {
     const msgs = store.chat.messages.get(store.ui.activeConvId || "")?.values();
@@ -163,7 +171,14 @@ export default function ChatFooter() {
     }
 
     for (const msg of msgs) {
-      if (msg.direction === "incoming") {
+      if (
+        msg.direction === "incoming" &&
+        !(
+          msg.service === "tiktok" &&
+          msg.content.type === "text" &&
+          msg.content.tiktok_comment
+        )
+      ) {
         return msg;
       }
     }
@@ -173,8 +188,16 @@ export default function ChatFooter() {
   // WhatsApp and Instagram both enforce a 24h customer-service window since the
   // contact's last message; `local` (internal testing) has no window.
   const inCSWindow =
-    (conv?.service !== "whatsapp" && conv?.service !== "instagram") ||
-    tick.isBefore(dayjs(mostRecentIncoming?.timestamp || 0).add(1, "day"));
+    !!tikTokReply ||
+    (conv?.service !== "whatsapp" &&
+      conv?.service !== "instagram" &&
+      conv?.service !== "tiktok") ||
+    tick.isBefore(
+      dayjs(mostRecentIncoming?.timestamp || 0).add(
+        conv?.service === "tiktok" ? 2 : 1,
+        "day",
+      ),
+    );
   const quickReplyPickerOpen =
     inCSWindow &&
     customerReplyAllowed &&
@@ -187,12 +210,21 @@ export default function ChatFooter() {
     setSelectedQuickReplyIndex(0);
   }, [message, quickReplySuggestions.length]);
 
-  useEffect(() => setVoiceRecorderOpen(false), [activeConvId]);
+  useEffect(() => {
+    setVoiceRecorderOpen(false);
+    useTikTokReply.getState().setTarget(null);
+  }, [activeConvId]);
 
   // WhatsApp customer service window lasts 24 hours since the last contact's message
   const remaining = tick
     .locale(currentLanguage)
-    .to(dayjs(mostRecentIncoming?.timestamp || 0).add(1, "day"), true);
+    .to(
+      dayjs(mostRecentIncoming?.timestamp || 0).add(
+        conv?.service === "tiktok" ? 2 : 1,
+        "day",
+      ),
+      true,
+    );
 
   // Template mode: derive from per-conv store
   const templateDraft = templateDraftEntry?.template;
@@ -313,12 +345,16 @@ export default function ChatFooter() {
         type: "text",
         kind: "text",
         text: message,
+        ...(conv.service === "tiktok" && tikTokReply
+          ? { re_message_id: tikTokReply.externalId }
+          : {}),
       },
       agentId,
     );
 
     pushMessageToStore(record);
     await pushMessageToDb(record);
+    if (tikTokReply) useTikTokReply.getState().setTarget(null);
 
     setMessage("");
     // TODO: optimization: combine with the updateConvExtra call - cabra 2025-01-16
@@ -654,6 +690,26 @@ export default function ChatFooter() {
     activeConvId &&
     conv && (
       <div className="relative mx-3 mb-2 mt-1 lg:mt-0 z-10 rounded-xl border border-border bg-background p-1.5 shadow-sm">
+        {conv.service === "tiktok" && (
+          <div className="flex items-center justify-between gap-2 px-2 py-1 text-xs text-muted-foreground">
+            <span>
+              {tikTokReply
+                ? t("Respuesta pública en TikTok")
+                : t(
+                    "TikTok: hasta 10 respuestas por mensaje recibido, dentro de 48 horas.",
+                  )}
+            </span>
+            {tikTokReply && (
+              <button
+                type="button"
+                className="underline"
+                onClick={() => useTikTokReply.getState().setTarget(null)}
+              >
+                {t("Cancelar")}
+              </button>
+            )}
+          </div>
+        )}
         {templatePicker && <TemplatePicker />}
         <div
           className={
@@ -700,12 +756,14 @@ export default function ChatFooter() {
               {composerModeSelect}
 
               <input
-                disabled={!inCSWindow}
+                disabled={!inCSWindow || !!tikTokReply}
                 ref={fileInput}
                 type="file"
                 multiple={true}
                 className="hidden"
-                accept="*/*"
+                accept={
+                  conv.service === "tiktok" ? "image/jpeg,image/png" : "*/*"
+                }
                 onChange={(event) => {
                   if (!event.target.files?.length) {
                     return;
@@ -717,7 +775,7 @@ export default function ChatFooter() {
                     }),
                   );
 
-                  drafts[0].caption = message;
+                  if (conv.service !== "tiktok") drafts[0].caption = message;
 
                   setFileDrafts(drafts);
                 }}
@@ -845,9 +903,13 @@ export default function ChatFooter() {
                             ? t(
                                 "WhatsApp cierra la conversación a las 24 horas del último mensaje recibido. Para abrir la conversación debes utilizar una plantilla.",
                               )
-                            : t(
-                                "La conversación se cerró 24 horas después del último mensaje del contacto. Esperá a que te escriba de nuevo para responder.",
-                              )
+                            : conv.service === "tiktok"
+                              ? t(
+                                  "TikTok permite responder durante 48 horas desde el último mensaje recibido.",
+                                )
+                              : t(
+                                  "La conversación se cerró 24 horas después del último mensaje del contacto. Esperá a que te escriba de nuevo para responder.",
+                                )
                       }
                     />
                     {!message && (

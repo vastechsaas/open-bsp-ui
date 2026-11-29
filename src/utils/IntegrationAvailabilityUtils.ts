@@ -28,7 +28,7 @@ export function integrationEnabled(
 // Template operations remain accessible even when connection management is off.
 export function managementIntegration(
   path: string,
-): "whatsapp" | "instagram" | null {
+): "whatsapp" | "instagram" | "tiktok" | null {
   const segments = path.split("/").filter(Boolean);
   if (segments[0] === "whatsapp-manager") return "whatsapp";
   if (segments[0] !== "integrations") return null;
@@ -36,7 +36,9 @@ export function managementIntegration(
     if (segments[3] === "templates") return null;
     return "whatsapp";
   }
-  return segments[1] === "instagram" ? "instagram" : null;
+  return segments[1] === "instagram" || segments[1] === "tiktok"
+    ? segments[1]
+    : null;
 }
 
 export function integrationSaveRows(settings: IntegrationSettings) {

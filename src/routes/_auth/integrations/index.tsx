@@ -8,6 +8,7 @@ import { InstagramOutlined, WhatsAppOutlined } from "@ant-design/icons";
 import { useIntegrationAvailability } from "@/queries/useIntegrationAvailability";
 import { integrationEnabled } from "@/utils/IntegrationAvailabilityUtils";
 import { IntegrationAvailabilityStatus } from "@/components/IntegrationManagementGate";
+import { Music2 } from "lucide-react";
 
 export const Route = createFileRoute("/_auth/integrations/")({
   component: IntegrationsIndex,
@@ -58,6 +59,22 @@ function IntegrationsIndex() {
                   onClick={() =>
                     navigate({
                       to: "/integrations/instagram",
+                      hash: (prevHash) => prevHash!,
+                    })
+                  }
+                />
+              )}
+              {integrationEnabled(availability.data, "tiktok") && (
+                <SectionItem
+                  title="TikTok"
+                  aside={
+                    <div className="p-[8px]">
+                      <Music2 size={24} />
+                    </div>
+                  }
+                  onClick={() =>
+                    navigate({
+                      to: "/integrations/tiktok",
                       hash: (prevHash) => prevHash!,
                     })
                   }

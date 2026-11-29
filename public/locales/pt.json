@@ -2064,5 +2064,16 @@
   "El inicio y el horario diario usan esta zona. El cupo usa la zona definida por Super Admin.": "O início e o horário diário usam este fuso. A cota usa o fuso definido pelo Super Admin.",
   "La campaña continúa en el próximo horario permitido hasta procesar todos los destinatarios. Los límites los define Super Admin.": "A campanha continua no próximo horário permitido até processar todos os destinatários. O Super Admin define os limites.",
   "Al guardar este borrador se eliminarán su vencimiento y velocidad personalizados. Usará los límites de la organización.": "Salvar este rascunho remove seu vencimento e velocidade personalizados. Ele usará os limites da organização.",
-  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "Ao esgotar a cota, os envios aguardam e continuam automaticamente quando o horário e os limites permitirem."
+  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "Ao esgotar a cota, os envios aguardam e continuam automaticamente quando o horário e os limites permitirem.",
+  "¿Desconectar esta cuenta de TikTok?": "Desconectar esta conta do TikTok?",
+  "Conectá una cuenta de empresa de TikTok para recibir mensajes y responder desde el Centro de chat. La disponibilidad depende de los permisos aprobados por TikTok.": "Conecte uma conta comercial do TikTok para receber mensagens e responder na Central de chat. A disponibilidade depende das permissões aprovadas pelo TikTok.",
+  "No se pudo completar la operación de TikTok. Revisá la conexión y reintentá.": "Não foi possível concluir a operação do TikTok. Verifique a conexão e tente novamente.",
+  "Conectar TikTok": "Conectar TikTok",
+  "Conectando TikTok…": "Conectando TikTok…",
+  "Respuesta pública en TikTok": "Resposta pública no TikTok",
+  "TikTok: hasta 10 respuestas por mensaje recibido, dentro de 48 horas.": "TikTok: até 10 respostas após uma mensagem recebida, dentro de 48 horas.",
+  "TikTok permite responder durante 48 horas desde el último mensaje recibido.": "O TikTok permite respostas até 48 horas após a última mensagem recebida.",
+  "Comentario público de TikTok": "Comentário público do TikTok",
+  "Responder públicamente": "Responder publicamente",
+  "TikTok admite imágenes JPG o PNG de hasta 3 MB, sin texto adjunto.": "O TikTok aceita imagens JPG ou PNG de até 3 MB, sem legenda."
 }
