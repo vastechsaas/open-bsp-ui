@@ -70,7 +70,7 @@ export default function Header({
   const displayName =
     convName ||
     (address
-      ? service === "whatsapp"
+      ? service === "whatsapp" || service === "whatsapp-web"
         ? formatPhoneNumber(address)
         : address
       : "?");
@@ -105,6 +105,9 @@ export default function Header({
   const subtitleParts = [
     service === "local" && t("Contacto de prueba"),
     service === "whatsapp" && address && formatPhoneNumber(address),
+    service === "whatsapp-web" &&
+      address &&
+      `WhatsApp Web · ${formatPhoneNumber(address)}`,
     service === "instagram" && igExtra?.username && `@${igExtra.username}`,
     !isAssignmentManager &&
       assigneeName &&
@@ -172,10 +175,12 @@ export default function Header({
             <ContactRound className="h-4 w-4" aria-hidden />
           </button>
         )}
-        <ResolveConversationControls
-          key={activeConvId}
-          conversationId={activeConvId ?? undefined}
-        />
+        {service !== "whatsapp-web" && (
+          <ResolveConversationControls
+            key={activeConvId}
+            conversationId={activeConvId ?? undefined}
+          />
+        )}
         {isPendingAgent && (
           <AssignConversationButton
             conversationId={activeConvId}

@@ -79,6 +79,7 @@ import { Route as AuthSettingsOrganizationIndexRouteImport } from './routes/_aut
 import { Route as AuthSettingsMembersIndexRouteImport } from './routes/_auth/settings/members/index'
 import { Route as AuthSettingsApiKeysIndexRouteImport } from './routes/_auth/settings/api-keys/index'
 import { Route as AuthIntegrationsWhatsappIndexRouteImport } from './routes/_auth/integrations/whatsapp/index'
+import { Route as AuthIntegrationsWhatsappWebIndexRouteImport } from './routes/_auth/integrations/whatsapp-web/index'
 import { Route as AuthIntegrationsTiktokIndexRouteImport } from './routes/_auth/integrations/tiktok/index'
 import { Route as AuthIntegrationsInstagramIndexRouteImport } from './routes/_auth/integrations/instagram/index'
 import { Route as PlatformOrganizationIdWabaHealthPhoneNumberIdRouteImport } from './routes/platform/$organizationId/waba-health/$phoneNumberId'
@@ -478,6 +479,12 @@ const AuthIntegrationsWhatsappIndexRoute =
     path: '/integrations/whatsapp/',
     getParentRoute: () => AuthRoute,
   } as any)
+const AuthIntegrationsWhatsappWebIndexRoute =
+  AuthIntegrationsWhatsappWebIndexRouteImport.update({
+    id: '/integrations/whatsapp-web/',
+    path: '/integrations/whatsapp-web/',
+    getParentRoute: () => AuthRoute,
+  } as any)
 const AuthIntegrationsTiktokIndexRoute =
   AuthIntegrationsTiktokIndexRouteImport.update({
     id: '/integrations/tiktok/',
@@ -724,6 +731,7 @@ export interface FileRoutesByFullPath {
   '/platform/$organizationId/waba-health/$phoneNumberId': typeof PlatformOrganizationIdWabaHealthPhoneNumberIdRoute
   '/integrations/instagram': typeof AuthIntegrationsInstagramIndexRoute
   '/integrations/tiktok': typeof AuthIntegrationsTiktokIndexRoute
+  '/integrations/whatsapp-web': typeof AuthIntegrationsWhatsappWebIndexRoute
   '/integrations/whatsapp': typeof AuthIntegrationsWhatsappIndexRoute
   '/settings/api-keys': typeof AuthSettingsApiKeysIndexRoute
   '/settings/members': typeof AuthSettingsMembersIndexRoute
@@ -818,6 +826,7 @@ export interface FileRoutesByTo {
   '/platform/$organizationId/waba-health/$phoneNumberId': typeof PlatformOrganizationIdWabaHealthPhoneNumberIdRoute
   '/integrations/instagram': typeof AuthIntegrationsInstagramIndexRoute
   '/integrations/tiktok': typeof AuthIntegrationsTiktokIndexRoute
+  '/integrations/whatsapp-web': typeof AuthIntegrationsWhatsappWebIndexRoute
   '/integrations/whatsapp': typeof AuthIntegrationsWhatsappIndexRoute
   '/settings/api-keys': typeof AuthSettingsApiKeysIndexRoute
   '/settings/members': typeof AuthSettingsMembersIndexRoute
@@ -919,6 +928,7 @@ export interface FileRoutesById {
   '/platform/$organizationId/waba-health/$phoneNumberId': typeof PlatformOrganizationIdWabaHealthPhoneNumberIdRoute
   '/_auth/integrations/instagram/': typeof AuthIntegrationsInstagramIndexRoute
   '/_auth/integrations/tiktok/': typeof AuthIntegrationsTiktokIndexRoute
+  '/_auth/integrations/whatsapp-web/': typeof AuthIntegrationsWhatsappWebIndexRoute
   '/_auth/integrations/whatsapp/': typeof AuthIntegrationsWhatsappIndexRoute
   '/_auth/settings/api-keys/': typeof AuthSettingsApiKeysIndexRoute
   '/_auth/settings/members/': typeof AuthSettingsMembersIndexRoute
@@ -1020,6 +1030,7 @@ export interface FileRouteTypes {
     | '/platform/$organizationId/waba-health/$phoneNumberId'
     | '/integrations/instagram'
     | '/integrations/tiktok'
+    | '/integrations/whatsapp-web'
     | '/integrations/whatsapp'
     | '/settings/api-keys'
     | '/settings/members'
@@ -1114,6 +1125,7 @@ export interface FileRouteTypes {
     | '/platform/$organizationId/waba-health/$phoneNumberId'
     | '/integrations/instagram'
     | '/integrations/tiktok'
+    | '/integrations/whatsapp-web'
     | '/integrations/whatsapp'
     | '/settings/api-keys'
     | '/settings/members'
@@ -1214,6 +1226,7 @@ export interface FileRouteTypes {
     | '/platform/$organizationId/waba-health/$phoneNumberId'
     | '/_auth/integrations/instagram/'
     | '/_auth/integrations/tiktok/'
+    | '/_auth/integrations/whatsapp-web/'
     | '/_auth/integrations/whatsapp/'
     | '/_auth/settings/api-keys/'
     | '/_auth/settings/members/'
@@ -1744,6 +1757,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthIntegrationsWhatsappIndexRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/integrations/whatsapp-web/': {
+      id: '/_auth/integrations/whatsapp-web/'
+      path: '/integrations/whatsapp-web'
+      fullPath: '/integrations/whatsapp-web'
+      preLoaderRoute: typeof AuthIntegrationsWhatsappWebIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/integrations/tiktok/': {
       id: '/_auth/integrations/tiktok/'
       path: '/integrations/tiktok'
@@ -2039,6 +2059,7 @@ interface AuthRouteChildren {
   AuthTemplatesTemplateIdEditRoute: typeof AuthTemplatesTemplateIdEditRoute
   AuthIntegrationsInstagramIndexRoute: typeof AuthIntegrationsInstagramIndexRoute
   AuthIntegrationsTiktokIndexRoute: typeof AuthIntegrationsTiktokIndexRoute
+  AuthIntegrationsWhatsappWebIndexRoute: typeof AuthIntegrationsWhatsappWebIndexRoute
   AuthIntegrationsWhatsappIndexRoute: typeof AuthIntegrationsWhatsappIndexRoute
   AuthIntegrationsInstagramOnboardingTokenIdRoute: typeof AuthIntegrationsInstagramOnboardingTokenIdRoute
   AuthIntegrationsInstagramOnboardingNewRoute: typeof AuthIntegrationsInstagramOnboardingNewRoute
@@ -2087,6 +2108,7 @@ const AuthRouteChildren: AuthRouteChildren = {
   AuthTemplatesTemplateIdEditRoute: AuthTemplatesTemplateIdEditRoute,
   AuthIntegrationsInstagramIndexRoute: AuthIntegrationsInstagramIndexRoute,
   AuthIntegrationsTiktokIndexRoute: AuthIntegrationsTiktokIndexRoute,
+  AuthIntegrationsWhatsappWebIndexRoute: AuthIntegrationsWhatsappWebIndexRoute,
   AuthIntegrationsWhatsappIndexRoute: AuthIntegrationsWhatsappIndexRoute,
   AuthIntegrationsInstagramOnboardingTokenIdRoute:
     AuthIntegrationsInstagramOnboardingTokenIdRoute,

@@ -2075,5 +2075,21 @@
   "TikTok permite responder durante 48 horas desde el último mensaje recibido.": "TikTok autorise les réponses dans les 48 heures suivant le dernier message reçu.",
   "Comentario público de TikTok": "Commentaire public TikTok",
   "Responder públicamente": "Répondre publiquement",
-  "TikTok admite imágenes JPG o PNG de hasta 3 MB, sin texto adjunto.": "TikTok accepte les images JPG ou PNG jusqu’à 3 Mo, sans légende."
+  "TikTok admite imágenes JPG o PNG de hasta 3 MB, sin texto adjunto.": "TikTok accepte les images JPG ou PNG jusqu’à 3 Mo, sans légende.",
+  "Vinculá WhatsApp para responder manualmente desde el Centro de chat. No incluye campañas, plantillas, chatbots ni historial anterior.": "Associez WhatsApp pour répondre manuellement depuis le centre de discussion. Campagnes, modèles, chatbots et ancien historique ne sont pas inclus.",
+  "Esta conexión no es oficial de Meta. WhatsApp puede restringir o bloquear la cuenta. Usá únicamente una cuenta de prueba autorizada.": "Cette connexion n’est pas officielle Meta. WhatsApp peut restreindre ou bloquer le compte. Utilisez uniquement un compte de test autorisé.",
+  "Solo el propietario puede administrar esta conexión.": "Seul le propriétaire peut gérer cette connexion.",
+  "Número de WhatsApp con código de país": "Numéro WhatsApp avec indicatif du pays",
+  "Método de vinculación": "Méthode d’association",
+  "Código QR": "Code QR",
+  "Código de vinculación": "Code d’association",
+  "Entiendo los riesgos y tengo autorización para vincular este número.": "Je comprends les risques et suis autorisé à associer ce numéro.",
+  "Vincular dispositivo": "Associer un appareil",
+  "Dispositivo vinculado": "Appareil associé",
+  "La vinculación terminó. Iniciá de nuevo.": "L’association est terminée. Recommencez.",
+  "Esperando vinculación…": "En attente d’association…",
+  "En WhatsApp abrí Dispositivos vinculados y vinculá solamente el número indicado. El QR se actualiza automáticamente.": "Dans WhatsApp, ouvrez Appareils connectés et associez uniquement le numéro indiqué. Le QR est actualisé automatiquement.",
+  "No se pudo completar la operación. Verificá el estado antes de reintentar; una desconexión puede seguir pendiente.": "L’opération n’a pas pu aboutir. Vérifiez son état avant de réessayer ; la déconnexion peut être en attente.",
+  "¿Desconectar este dispositivo vinculado?": "Déconnecter cet appareil associé ?",
+  "Actualizar estado": "Actualiser l’état"
 }

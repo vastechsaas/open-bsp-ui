@@ -37,6 +37,11 @@ export function nameInitials(name: string): string {
 }
 
 export function formatPhoneNumber(phoneNumber: string): string {
+  if (phoneNumber.startsWith("whatsapp-web:")) {
+    const peer = phoneNumber.slice("whatsapp-web:".length);
+    if (peer.endsWith("@lid")) return "WhatsApp Web";
+    phoneNumber = peer;
+  }
   try {
     const parsed = parsePhoneNumberWithError("+" + phoneNumber, {
       extract: false,

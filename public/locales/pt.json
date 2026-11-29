@@ -2075,5 +2075,21 @@
   "TikTok permite responder durante 48 horas desde el último mensaje recibido.": "O TikTok permite respostas até 48 horas após a última mensagem recebida.",
   "Comentario público de TikTok": "Comentário público do TikTok",
   "Responder públicamente": "Responder publicamente",
-  "TikTok admite imágenes JPG o PNG de hasta 3 MB, sin texto adjunto.": "O TikTok aceita imagens JPG ou PNG de até 3 MB, sem legenda."
+  "TikTok admite imágenes JPG o PNG de hasta 3 MB, sin texto adjunto.": "O TikTok aceita imagens JPG ou PNG de até 3 MB, sem legenda.",
+  "Vinculá WhatsApp para responder manualmente desde el Centro de chat. No incluye campañas, plantillas, chatbots ni historial anterior.": "Vincule o WhatsApp para responder manualmente pelo Chat Center. Campanhas, modelos, chatbots e histórico anterior não estão incluídos.",
+  "Esta conexión no es oficial de Meta. WhatsApp puede restringir o bloquear la cuenta. Usá únicamente una cuenta de prueba autorizada.": "Esta conexão não é oficial da Meta. O WhatsApp pode restringir ou bloquear a conta. Use apenas uma conta de teste autorizada.",
+  "Solo el propietario puede administrar esta conexión.": "Somente o proprietário pode gerenciar esta conexão.",
+  "Número de WhatsApp con código de país": "Número do WhatsApp com código do país",
+  "Método de vinculación": "Método de vinculação",
+  "Código QR": "Código QR",
+  "Código de vinculación": "Código de vinculação",
+  "Entiendo los riesgos y tengo autorización para vincular este número.": "Entendo os riscos e tenho autorização para vincular este número.",
+  "Vincular dispositivo": "Vincular dispositivo",
+  "Dispositivo vinculado": "Dispositivo vinculado",
+  "La vinculación terminó. Iniciá de nuevo.": "A vinculação terminou. Comece novamente.",
+  "Esperando vinculación…": "Aguardando vinculação…",
+  "En WhatsApp abrí Dispositivos vinculados y vinculá solamente el número indicado. El QR se actualiza automáticamente.": "No WhatsApp, abra Dispositivos conectados e vincule somente o número informado acima. O QR é atualizado automaticamente.",
+  "No se pudo completar la operación. Verificá el estado antes de reintentar; una desconexión puede seguir pendiente.": "Não foi possível concluir a operação. Verifique o estado antes de tentar novamente; a desconexão pode estar pendente.",
+  "¿Desconectar este dispositivo vinculado?": "Desconectar este dispositivo vinculado?",
+  "Actualizar estado": "Atualizar estado"
 }

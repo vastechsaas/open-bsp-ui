@@ -80,6 +80,24 @@ function IntegrationsIndex() {
                   }
                 />
               )}
+              {integrationEnabled(availability.data, "whatsapp_web") && (
+                <SectionItem
+                  title="WhatsApp Web"
+                  aside={
+                    <div className="p-[8px]">
+                      <WhatsAppOutlined
+                        style={{ fontSize: "24px", color: "#25D366" }}
+                      />
+                    </div>
+                  }
+                  onClick={() =>
+                    navigate({
+                      to: "/integrations/whatsapp-web",
+                      hash: (prevHash) => prevHash!,
+                    })
+                  }
+                />
+              )}
               {/* Media pre-processing is intentionally hidden for this deployment.
           <SectionItem
             aside={

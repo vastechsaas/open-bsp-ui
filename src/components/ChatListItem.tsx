@@ -280,7 +280,8 @@ export default function ChatListItem({
   const displayName =
     name ||
     (address
-      ? conversation?.service === "whatsapp"
+      ? conversation?.service === "whatsapp" ||
+        conversation?.service === "whatsapp-web"
         ? formatPhoneNumber(address)
         : address
       : "?");
@@ -437,7 +438,7 @@ export default function ChatListItem({
                   />
                 )}
                 {/* Pause - AI assistant paused */}
-                {isPaused && (
+                {isPaused && conversation.service !== "whatsapp-web" && (
                   <Pause className="h-[19px] w-[19px] ml-[6px] fill-muted-foreground stroke-0" />
                 )}
                 {/* Pin - For now just conversations can be fixed */}
