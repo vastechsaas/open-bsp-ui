@@ -2038,5 +2038,22 @@
   "El inicio y el horario diario usan esta zona. El cupo usa la zona definida por Super Admin.": "The start and daily sending hours use this time zone. The budget uses the time zone set by Super Admin.",
   "La campaña continúa en el próximo horario permitido hasta procesar todos los destinatarios. Los límites los define Super Admin.": "The campaign continues during the next allowed window until all recipients are processed. Super Admin sets the sending limits.",
   "Al guardar este borrador se eliminarán su vencimiento y velocidad personalizados. Usará los límites de la organización.": "Saving this draft removes its previous deadline and custom speed. It will use the organization's limits.",
-  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "When the budget is exhausted, sending waits and resumes automatically when the hours and limits allow."
+  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "When the budget is exhausted, sending waits and resumes automatically when the hours and limits allow.",
+  "Responder públicamente": "Reply publicly",
+  "Vinculá WhatsApp para responder manualmente desde el Centro de chat. No incluye campañas, plantillas, chatbots ni historial anterior.": "Link WhatsApp to reply manually from Chat Center. Campaigns, templates, chatbots and earlier history are not included.",
+  "Esta conexión no es oficial de Meta. WhatsApp puede restringir o bloquear la cuenta. Usá únicamente una cuenta de prueba autorizada.": "This is not an official Meta connection. WhatsApp may restrict or ban the account. Use only an authorized test account.",
+  "Solo el propietario puede administrar esta conexión.": "Only the Owner can manage this connection.",
+  "Número de WhatsApp con código de país": "WhatsApp number with country code",
+  "Método de vinculación": "Pairing method",
+  "Código QR": "QR code",
+  "Código de vinculación": "Pairing code",
+  "Entiendo los riesgos y tengo autorización para vincular este número.": "I understand the risks and am authorized to link this number.",
+  "Vincular dispositivo": "Link device",
+  "Dispositivo vinculado": "Device linked",
+  "La vinculación terminó. Iniciá de nuevo.": "Pairing ended. Start again.",
+  "Esperando vinculación…": "Waiting for pairing…",
+  "En WhatsApp abrí Dispositivos vinculados y vinculá solamente el número indicado. El QR se actualiza automáticamente.": "In WhatsApp, open Linked devices and link only the number entered above. The QR code updates automatically.",
+  "No se pudo completar la operación. Verificá el estado antes de reintentar; una desconexión puede seguir pendiente.": "The operation could not be completed. Check its status before retrying; disconnection may still be pending.",
+  "¿Desconectar este dispositivo vinculado?": "Disconnect this linked device?",
+  "Actualizar estado": "Refresh status"
 }

@@ -41,6 +41,10 @@ function NewChat() {
   const whatsappAddresses = addresses?.filter(
     (address) => address.service === "whatsapp",
   );
+  const webAddresses = addresses?.filter(
+    (address) =>
+      address.service === "whatsapp-web" && address.status === "connected",
+  );
 
   const [phoneNumber, setPhoneNumber] = useState("");
 
@@ -129,6 +133,30 @@ function NewChat() {
               }}
             />
           )}
+        {phoneNumber.replace(/\D/g, "").length >= 10 &&
+          webAddresses?.map((address) => (
+            <SectionItem
+              key={address.address}
+              title={`${formatPhoneNumber(sanitizePhoneNumber(phoneNumber))} · WhatsApp Web`}
+              description={formatPhoneNumber(address.address)}
+              aside={
+                <div className="p-[8px] bg-primary/10 rounded-full">
+                  <MessageCircle className="w-[24px] h-[24px] text-primary" />
+                </div>
+              }
+              onClick={() => {
+                if (!activeOrgId) return;
+                void openConversation({
+                  organization_id: activeOrgId,
+                  organization_address: address.address,
+                  contact_address:
+                    "whatsapp-web:" + sanitizePhoneNumber(phoneNumber),
+                  service: "whatsapp-web",
+                  name: formatPhoneNumber(sanitizePhoneNumber(phoneNumber)),
+                });
+              }}
+            />
+          ))}
       </SectionBody>
     </div>
   );

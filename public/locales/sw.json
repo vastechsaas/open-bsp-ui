@@ -2016,5 +2016,22 @@
   "El inicio y el horario diario usan esta zona. El cupo usa la zona definida por Super Admin.": "Mwanzo na saa za kila siku hutumia ukanda huu. Bajeti hutumia ukanda uliowekwa na Super Admin.",
   "La campaña continúa en el próximo horario permitido hasta procesar todos los destinatarios. Los límites los define Super Admin.": "Kampeni huendelea wakati unaofuata unaoruhusiwa hadi wapokeaji wote wachakatwe. Super Admin huweka viwango vya utumaji.",
   "Al guardar este borrador se eliminarán su vencimiento y velocidad personalizados. Usará los límites de la organización.": "Kuhifadhi rasimu hii huondoa muda wake wa mwisho na kasi maalum. Itatumia viwango vya shirika.",
-  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "Bajeti ikiisha, utumaji husubiri na kuendelea kiotomatiki saa na viwango vikiruhusu."
+  "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "Bajeti ikiisha, utumaji husubiri na kuendelea kiotomatiki saa na viwango vikiruhusu.",
+  "Responder públicamente": "Jibu hadharani",
+  "Vinculá WhatsApp para responder manualmente desde el Centro de chat. No incluye campañas, plantillas, chatbots ni historial anterior.": "Unganisha WhatsApp kujibu mwenyewe kutoka Chat Center. Kampeni, violezo, chatbot na historia ya awali hazijajumuishwa.",
+  "Esta conexión no es oficial de Meta. WhatsApp puede restringir o bloquear la cuenta. Usá únicamente una cuenta de prueba autorizada.": "Muunganisho huu si rasmi wa Meta. WhatsApp inaweza kuzuia akaunti. Tumia akaunti ya majaribio iliyoidhinishwa pekee.",
+  "Solo el propietario puede administrar esta conexión.": "Mmiliki pekee anaweza kudhibiti muunganisho huu.",
+  "Número de WhatsApp con código de país": "Nambari ya WhatsApp pamoja na msimbo wa nchi",
+  "Método de vinculación": "Njia ya kuunganisha",
+  "Código QR": "Msimbo wa QR",
+  "Código de vinculación": "Msimbo wa kuunganisha",
+  "Entiendo los riesgos y tengo autorización para vincular este número.": "Ninaelewa hatari na nimeruhusiwa kuunganisha nambari hii.",
+  "Vincular dispositivo": "Unganisha kifaa",
+  "Dispositivo vinculado": "Kifaa kimeunganishwa",
+  "La vinculación terminó. Iniciá de nuevo.": "Kuunganisha kumekamilika. Anza tena.",
+  "Esperando vinculación…": "Inasubiri kuunganishwa…",
+  "En WhatsApp abrí Dispositivos vinculados y vinculá solamente el número indicado. El QR se actualiza automáticamente.": "Kwenye WhatsApp, fungua Vifaa vilivyounganishwa na uunganishe nambari iliyo juu pekee. QR inasasishwa kiotomatiki.",
+  "No se pudo completar la operación. Verificá el estado antes de reintentar; una desconexión puede seguir pendiente.": "Operesheni haikukamilika. Angalia hali kabla ya kujaribu tena; kukata muunganisho kunaweza bado kusubiri.",
+  "¿Desconectar este dispositivo vinculado?": "Ukatize muunganisho wa kifaa hiki?",
+  "Actualizar estado": "Sasisha hali"
 }

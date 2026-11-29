@@ -125,7 +125,9 @@ export default function ChatFooter() {
     setConversationFileDrafts(activeConvId || "", fileDrafts);
 
   const { data: agent } = useCurrentAgent();
-  const nodeLifecycle = useNodeConversationLifecycle(activeConvId || undefined);
+  const nodeLifecycle = useNodeConversationLifecycle(
+    conv?.service === "whatsapp-web" ? undefined : activeConvId || undefined,
+  );
   const agentId = agent?.id;
   const isAgent = agent?.extra?.role === "agent";
   const sendAsContact = !isAgent && storedSendAsContact;
@@ -594,6 +596,7 @@ export default function ChatFooter() {
 
   if (
     !privateNoteMode &&
+    conv?.service !== "whatsapp-web" &&
     (nodeLifecycle.status.isPending ||
       nodeLifecycle.status.isError ||
       nodeHumanSendingBlocked(nodeLifecycle.mapping.data))
@@ -909,7 +912,8 @@ export default function ChatFooter() {
               {/* Send button */}
               {!templateDraft &&
                 !message &&
-                conv.service === "whatsapp" &&
+                (conv.service === "whatsapp" ||
+                  conv.service === "whatsapp-web") &&
                 !sendAsContact && (
                   <button
                     type="button"
