@@ -2091,5 +2091,11 @@
   "En WhatsApp abrí Dispositivos vinculados y vinculá solamente el número indicado. El QR se actualiza automáticamente.": "No WhatsApp, abra Dispositivos conectados e vincule somente o número informado acima. O QR é atualizado automaticamente.",
   "No se pudo completar la operación. Verificá el estado antes de reintentar; una desconexión puede seguir pendiente.": "Não foi possível concluir a operação. Verifique o estado antes de tentar novamente; a desconexão pode estar pendente.",
   "¿Desconectar este dispositivo vinculado?": "Desconectar este dispositivo vinculado?",
-  "Actualizar estado": "Atualizar estado"
+  "Actualizar estado": "Atualizar estado",
+  "Sin definir, se usa la demora de la organización. Máximo: 30 segundos.": "Deixe em branco para usar o atraso da organização. Máximo: 30 segundos.",
+  "La configuración existente de la organización se conserva si no defines una bienvenida para este agente.": "A configuração da organização é mantida se você não definir a mensagem deste agente.",
+  "Permitir respuestas en varios mensajes": "Permitir respostas em várias mensagens",
+  "Usa también un usuario de base de datos con permisos de solo lectura.": "Use também um usuário do banco com permissões somente de leitura.",
+  "Cargando modelos disponibles…": "Carregando modelos disponíveis…",
+  "No se pudieron cargar los modelos.": "Não foi possível carregar os modelos."
 }

@@ -17,6 +17,7 @@ import {
   type Control,
   useFieldArray,
   type FieldValues,
+  type Path,
   type UseFormRegister,
   useWatch,
   type UseFormSetValue,
@@ -171,7 +172,7 @@ export default function ToolsSection<T extends FieldValues>({
       provider: "local",
       type: "sql",
       label: "",
-      config: { driver: "libsql", url: "" },
+      config: { driver: "libsql", url: "", read_only: true },
     };
     append(newTool as any);
     setEditor({ type: "sql", index: fields.length });
@@ -931,6 +932,18 @@ function SQLClientEditor<T extends FieldValues>({
         />
 
         {/* LibSQL-specific fields */}
+        <label className="flex items-center gap-3">
+          <input
+            type="checkbox"
+            {...register(`extra.tools.${index}.config.read_only` as Path<T>)}
+          />
+          <span>{t("Solo lectura")}</span>
+        </label>
+        <p className="text-sm text-muted-foreground">
+          {t(
+            "Usa también un usuario de base de datos con permisos de solo lectura.",
+          )}
+        </p>
         {isLibSQL && (
           <>
             <label>

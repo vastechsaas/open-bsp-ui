@@ -2091,5 +2091,11 @@
   "En WhatsApp abrí Dispositivos vinculados y vinculá solamente el número indicado. El QR se actualiza automáticamente.": "Kwenye WhatsApp, fungua Vifaa vilivyounganishwa na uunganishe nambari iliyo juu pekee. QR inasasishwa kiotomatiki.",
   "No se pudo completar la operación. Verificá el estado antes de reintentar; una desconexión puede seguir pendiente.": "Operesheni haikukamilika. Angalia hali kabla ya kujaribu tena; kukata muunganisho kunaweza bado kusubiri.",
   "¿Desconectar este dispositivo vinculado?": "Ukatize muunganisho wa kifaa hiki?",
-  "Actualizar estado": "Sasisha hali"
+  "Actualizar estado": "Sasisha hali",
+  "Sin definir, se usa la demora de la organización. Máximo: 30 segundos.": "Acha wazi kutumia muda wa shirika. Upeo: sekunde 30.",
+  "La configuración existente de la organización se conserva si no defines una bienvenida para este agente.": "Mpangilio wa shirika unabaki ikiwa hujaweka ujumbe wa wakala huyu.",
+  "Permitir respuestas en varios mensajes": "Ruhusu majibu katika ujumbe kadhaa",
+  "Usa también un usuario de base de datos con permisos de solo lectura.": "Pia tumia mtumiaji wa hifadhidata mwenye ruhusa za kusoma tu.",
+  "Cargando modelos disponibles…": "Inapakia modeli zinazopatikana…",
+  "No se pudieron cargar los modelos.": "Imeshindwa kupakia modeli."
 }

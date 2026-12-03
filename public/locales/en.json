@@ -2117,5 +2117,11 @@
   "En WhatsApp abrí Dispositivos vinculados y vinculá solamente el número indicado. El QR se actualiza automáticamente.": "In WhatsApp, open Linked devices and link only the number entered above. The QR code updates automatically.",
   "No se pudo completar la operación. Verificá el estado antes de reintentar; una desconexión puede seguir pendiente.": "The operation could not be completed. Check its status before retrying; disconnection may still be pending.",
   "¿Desconectar este dispositivo vinculado?": "Disconnect this linked device?",
-  "Actualizar estado": "Refresh status"
+  "Actualizar estado": "Refresh status",
+  "Sin definir, se usa la demora de la organización. Máximo: 30 segundos.": "Leave unset to use the organization’s delay. Maximum: 30 seconds.",
+  "La configuración existente de la organización se conserva si no defines una bienvenida para este agente.": "The existing organization setting is preserved unless you set this agent’s welcome message.",
+  "Permitir respuestas en varios mensajes": "Allow replies across multiple messages",
+  "Usa también un usuario de base de datos con permisos de solo lectura.": "Also use a database user with read-only permissions.",
+  "Cargando modelos disponibles…": "Loading available models…",
+  "No se pudieron cargar los modelos.": "Could not load the models."
 }
