@@ -15,18 +15,14 @@ import { type AIAgentRow, type AIAgentUpdate } from "@/supabase/client";
 import { startConversation } from "@/utils/ConversationUtils";
 import { useOrganizationsAddresses } from "@/queries/useOrganizationsAddresses";
 import SectionFooter from "@/components/SectionFooter";
-import {
-  protocols,
-  protocolLabels,
-  defaultModels,
-  creditModels,
-  apiKeyInstructions,
-} from "./new";
+import { protocols, protocolLabels, apiKeyInstructions } from "./new";
 import Button from "@/components/Button";
 import SelectField from "@/components/SelectField";
 import TextAreaField from "@/components/TextAreaField";
 import SectionField from "@/components/SectionField";
 import ToolsSection from "@/components/ToolsSection";
+import { useCreditModels } from "@/queries/useBilling";
+import AgentBehaviorFields from "@/components/AgentBehaviorFields";
 
 export const Route = createFileRoute("/_auth/agents/$agentId")({
   component: AgentDetail,
@@ -43,6 +39,12 @@ function AgentDetail() {
   const updateAgent = useUpdateAgent();
   const activeOrgId = useBoundStore((state) => state.ui.activeOrgId);
   const [provider, setProvider] = useState<keyof typeof protocols>("openai");
+  const {
+    data: creditModels,
+    isPending: modelsLoading,
+    isError: modelsError,
+    refetch: reloadModels,
+  } = useCreditModels();
 
   const localAddress = useOrganizationsAddresses().data?.find(
     (address) => address.service === "local",
@@ -61,6 +63,7 @@ function AgentDetail() {
     return {
       ...agent,
       extra: {
+        multi_message_response: true,
         ...agent.extra,
         tools: agent.extra?.tools ?? [],
       },
@@ -160,7 +163,7 @@ function AgentDetail() {
                 modalClassName="bottom-0"
                 onChange={(val) => {
                   setProvider(val);
-                  setValue("extra.model", defaultModels[val] || "");
+                  setValue("extra.model", creditModels?.[val]?.[0] || "");
 
                   const availableProtocols =
                     protocols[val as keyof typeof protocols];
@@ -251,7 +254,22 @@ function AgentDetail() {
                 />
               </label>
 
-              {provider !== "custom" && creditModels[provider] && (
+              {provider !== "custom" && modelsLoading && (
+                <p role="status">{t("Cargando modelos disponibles…")}</p>
+              )}
+              {provider !== "custom" && modelsError && (
+                <p role="alert">
+                  {t("No se pudieron cargar los modelos.")}{" "}
+                  <button
+                    type="button"
+                    className="underline"
+                    onClick={() => void reloadModels()}
+                  >
+                    {t("Reintentar")}
+                  </button>
+                </p>
+              )}
+              {provider !== "custom" && !!creditModels?.[provider]?.length && (
                 <div className="instructions">
                   <p>
                     {t("Los siguientes modelos funcionan con créditos de IA:")}
@@ -266,6 +284,7 @@ function AgentDetail() {
                 </div>
               )}
 
+              <AgentBehaviorFields register={register} />
               <label>
                 <div className="label">{t("Mensajes máximos")}</div>
                 <input

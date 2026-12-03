@@ -6,7 +6,9 @@ import { useCreateAgent, useCurrentAgent } from "@/queries/useAgents";
 import { useForm, useWatch } from "react-hook-form";
 import SectionBody from "@/components/SectionBody";
 import { type AIAgentInsert, type AIAgentExtra } from "@/supabase/client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useCreditModels } from "@/queries/useBilling";
+import AgentBehaviorFields from "@/components/AgentBehaviorFields";
 import Button from "@/components/Button";
 import SelectField from "@/components/SelectField";
 import TextAreaField from "@/components/TextAreaField";
@@ -21,11 +23,11 @@ export const protocols: Record<
   string,
   NonNullable<AIAgentExtra["protocol"]>[]
 > = {
-  openai: ["chat_completions"],
+  openai: ["chat_completions", "responses"],
   google: ["chat_completions"],
   anthropic: ["chat_completions"],
-  groq: ["chat_completions"],
-  custom: ["chat_completions", "a2a"],
+  groq: ["chat_completions", "responses"],
+  custom: ["chat_completions", "responses", "a2a"],
 };
 
 export const protocolLabels: Record<
@@ -34,20 +36,7 @@ export const protocolLabels: Record<
 > = {
   chat_completions: "Chat Completions",
   a2a: "A2A",
-};
-
-export const defaultModels: Record<string, string> = {
-  openai: "gpt-5-mini",
-  anthropic: "claude-sonnet-4-6",
-  google: "gemini-3-flash-preview",
-  groq: "openai/gpt-oss-20b",
-};
-
-export const creditModels: Record<string, string[]> = {
-  openai: ["gpt-5-mini", "gpt-5.3-chat-latest"],
-  anthropic: ["claude-sonnet-4-6"],
-  google: ["gemini-2.5-flash", "gemini-3-flash-preview"],
-  groq: ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
+  responses: "Responses",
 };
 
 export const apiKeyInstructions: Record<
@@ -85,11 +74,19 @@ function AddAgent() {
   const { data: currentAgent } = useCurrentAgent();
   const isAdmin = ["admin", "owner"].includes(currentAgent?.extra?.role || "");
   const [provider, setProvider] = useState<keyof typeof protocols>("groq");
+  const {
+    data: creditModels,
+    isPending: modelsLoading,
+    isError: modelsError,
+    refetch: reloadModels,
+  } = useCreditModels();
 
   const {
     register,
     handleSubmit,
     setValue,
+    getValues,
+    getFieldState,
     control,
     formState: { isValid, isDirty },
   } = useForm<AIAgentInsert>({
@@ -98,13 +95,23 @@ function AddAgent() {
         mode: "active",
         api_url: "groq",
         protocol: "chat_completions",
-        model: "openai/gpt-oss-20b",
+        model: "",
+        multi_message_response: true,
         tools: [],
       },
     },
   });
 
   const model = useWatch({ control, name: "extra.model" });
+  useEffect(() => {
+    if (
+      !getValues("extra.model") &&
+      !getFieldState("extra.model").isDirty &&
+      creditModels?.[provider]?.[0]
+    ) {
+      setValue("extra.model", creditModels[provider][0]);
+    }
+  }, [creditModels, provider, getFieldState, getValues, setValue]);
 
   const onSubmit = (data: AIAgentInsert) => {
     createAgent.mutate(
@@ -179,7 +186,7 @@ function AddAgent() {
                 modalClassName="bottom-0"
                 onChange={(val) => {
                   setProvider(val);
-                  setValue("extra.model", defaultModels[val] || "");
+                  setValue("extra.model", creditModels?.[val]?.[0] || "");
 
                   const availableProtocols =
                     protocols[val as keyof typeof protocols];
@@ -270,7 +277,22 @@ function AddAgent() {
                 />
               </label>
 
-              {provider !== "custom" && creditModels[provider] && (
+              {provider !== "custom" && modelsLoading && (
+                <p role="status">{t("Cargando modelos disponibles…")}</p>
+              )}
+              {provider !== "custom" && modelsError && (
+                <p role="alert">
+                  {t("No se pudieron cargar los modelos.")}{" "}
+                  <button
+                    type="button"
+                    className="underline"
+                    onClick={() => void reloadModels()}
+                  >
+                    {t("Reintentar")}
+                  </button>
+                </p>
+              )}
+              {provider !== "custom" && !!creditModels?.[provider]?.length && (
                 <div className="instructions">
                   <p>
                     {t("Los siguientes modelos funcionan con créditos de IA:")}
@@ -285,6 +307,7 @@ function AddAgent() {
                 </div>
               )}
 
+              <AgentBehaviorFields register={register} />
               <label>
                 <div className="label">{t("Mensajes máximos")}</div>
                 <input

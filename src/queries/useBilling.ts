@@ -2,6 +2,29 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/supabase/client";
 import useBoundStore from "@/stores/useBoundStore";
 import { queryKeys } from "./queryKeys";
+import { creditModelsFromCosts } from "@/utils/AgentModelUtils";
+
+export function useCreditModels() {
+  const orgId = useBoundStore((state) => state.ui.activeOrgId);
+  const userId = useBoundStore((state) => state.ui.user?.id);
+  return useQuery({
+    queryKey: [orgId, userId, "billing", "credit_models"],
+    enabled: !!orgId && !!userId,
+    queryFn: async ({ signal }) => {
+      const { data } = await supabase
+        .schema("billing")
+        .from("costs")
+        .select("provider, product, effective_at, pricing")
+        .eq("unit", "tokens")
+        .lte("effective_at", new Date().toISOString())
+        .order("effective_at", { ascending: false })
+        .abortSignal(signal)
+        .throwOnError();
+      return creditModelsFromCosts(data);
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+}
 
 export function useProducts() {
   return useQuery({
