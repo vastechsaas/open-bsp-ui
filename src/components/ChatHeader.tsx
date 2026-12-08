@@ -175,12 +175,10 @@ export default function Header({
             <ContactRound className="h-4 w-4" aria-hidden />
           </button>
         )}
-        {service !== "whatsapp-web" && (
-          <ResolveConversationControls
-            key={activeConvId}
-            conversationId={activeConvId ?? undefined}
-          />
-        )}
+        <ResolveConversationControls
+          key={activeConvId}
+          conversationId={activeConvId ?? undefined}
+        />
         {isPendingAgent && (
           <AssignConversationButton
             conversationId={activeConvId}

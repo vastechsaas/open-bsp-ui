@@ -38,22 +38,19 @@ void test("pairing is Owner-only and its temporary artifacts never enter persist
   );
   assert.match(pairing, /QRCode/);
 });
-void test("manual chats bypass Node ownership polling but retain existing cloud protections", () => {
+void test("linked-device chats use authoritative ownership; unmanaged routes stop polling through disabled snapshots", () => {
   const footer = source("src/components/ChatFooter.tsx").replace(/\s+/g, " ");
-  assert.match(footer, /conv\?\.service === "whatsapp-web"[\s\S]*?undefined/);
   assert.match(
     footer,
-    /conv\?\.service !== "whatsapp-web" &&[\s\S]*?nodeLifecycle\.status\.isPending/,
+    /useNodeConversationLifecycle\(\s*activeConvId \|\| undefined/,
   );
+  assert.match(footer, /nodeLifecycle\.status\.isPending/);
   assert.match(
     footer,
     /conv\.service === "whatsapp" \|\| conv\.service === "whatsapp-web"/,
   );
   const header = source("src/components/ChatHeader.tsx");
-  assert.match(
-    header,
-    /service !== "whatsapp-web" &&[\s\S]*?ResolveConversationControls/,
-  );
+  assert.match(header, /ResolveConversationControls/);
 });
 void test("new direct chats namespace their peer separately from Cloud API contacts", () => {
   const page = source("src/routes/_auth/conversations/new.tsx").replace(

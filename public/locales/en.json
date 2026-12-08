@@ -1,4 +1,6 @@
 {
+  "WhatsApp Web usa Node y admite texto y menús numerados. Los nodos no compatibles impiden la activación.": "WhatsApp Web uses Node and supports text and numbered menus. Unsupported nodes prevent activation.",
+  "Este nodo no es compatible con WhatsApp Web. Usá texto o un menú numerado.": "This node is not supported on WhatsApp Web. Use text or a numbered menu.",
   "Estamos preparando todo para vos.": "Getting things ready for you.",
   "Cargando módulo…": "Loading module…",
   "Cargando el espacio de trabajo…": "Loading your workspace…",
