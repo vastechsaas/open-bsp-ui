@@ -1,4 +1,6 @@
 {
+  "WhatsApp Web usa Node y admite texto y menús numerados. Los nodos no compatibles impiden la activación.": "WhatsApp Web utilise Node et prend en charge le texte et les menus numérotés. Les nœuds non compatibles empêchent l’activation.",
+  "Este nodo no es compatible con WhatsApp Web. Usá texto o un menú numerado.": "Ce nœud n’est pas compatible avec WhatsApp Web. Utilisez du texte ou un menu numéroté.",
   "Obteniendo el archivo adjunto…": "Récupération de la pièce jointe…",
   "No se pudo descargar el archivo adjunto.": "Impossible de télécharger la pièce jointe.",
   "Pedile al cliente que reenvíe el archivo adjunto.": "Demandez au client de renvoyer la pièce jointe.",

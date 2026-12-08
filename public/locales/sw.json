@@ -1,4 +1,6 @@
 {
+  "WhatsApp Web usa Node y admite texto y menús numerados. Los nodos no compatibles impiden la activación.": "WhatsApp Web hutumia Node na inasaidia maandishi na menyu zenye nambari. Nodi zisizotumika huzuia kuwezesha.",
+  "Este nodo no es compatible con WhatsApp Web. Usá texto o un menú numerado.": "Nodi hii haitumiki kwenye WhatsApp Web. Tumia maandishi au menyu yenye nambari.",
   "Obteniendo el archivo adjunto…": "Inapata kiambatisho…",
   "No se pudo descargar el archivo adjunto.": "Imeshindwa kupakua kiambatisho.",
   "Pedile al cliente que reenvíe el archivo adjunto.": "Mwombe mteja atume tena kiambatisho.",

@@ -1,4 +1,6 @@
 {
+  "WhatsApp Web usa Node y admite texto y menús numerados. Los nodos no compatibles impiden la activación.": "WhatsApp Web uses Node and supports text and numbered menus. Unsupported nodes prevent activation.",
+  "Este nodo no es compatible con WhatsApp Web. Usá texto o un menú numerado.": "This node is not supported on WhatsApp Web. Use text or a numbered menu.",
   "Obteniendo el archivo adjunto…": "Getting attachment…",
   "No se pudo descargar el archivo adjunto.": "Couldn’t download attachment.",
   "Pedile al cliente que reenvíe el archivo adjunto.": "Ask the customer to resend the attachment.",

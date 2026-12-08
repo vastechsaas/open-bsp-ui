@@ -89,7 +89,6 @@ import {
 import Spinner from "@/components/Spinner";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useChatbotPermissions } from "@/queries/useModulePermissions";
-import { useOrganizationsAddresses } from "@/queries/useOrganizationsAddresses";
 import { type RoutingQueueOption } from "@/queries/useRoutingQueues";
 import {
   type ChatbotFlowEditorData,
@@ -100,6 +99,7 @@ import {
   useChatbotBuilderOptions,
   useChatbotFlowDeployments,
   useChatbotFlowVersions,
+  useChatbotDeploymentAccounts,
   useDeactivateChatbotFlow,
   useChatbotWebhookCredentials,
   useCreateChatbotWebhookCredential,
@@ -429,11 +429,8 @@ function FlowEditorWorkspace({
   );
   const deploymentsQuery = useChatbotFlowDeployments(editor.flow.id);
   const serving = useChatbotServing([editor.flow.id]);
-  const addressesQuery = useOrganizationsAddresses();
-  const connectedWhatsAppAddresses = (addressesQuery.data ?? []).filter(
-    (address) =>
-      address.service === "whatsapp" && address.status === "connected",
-  );
+  const addressesQuery = useChatbotDeploymentAccounts(deploymentOpen);
+  const connectedWhatsAppAddresses = addressesQuery.data ?? [];
   const { fitView, screenToFlowPosition, setCenter } = useReactFlow();
   const selectedNode = nodes.find((node) => node.id === selectedNodeId) || null;
   const validationNodeLabels = useMemo(
@@ -1664,6 +1661,11 @@ function FlowEditorWorkspace({
           addressesQuery.isError
         }
         actionError={activateFlow.isError || deactivateFlow.isError}
+        capabilityErrors={
+          activateFlow.error instanceof ChatbotPublishValidationError
+            ? activateFlow.error.issues
+            : undefined
+        }
         pending={activateFlow.isPending || deactivateFlow.isPending}
         onClose={() => {
           activateFlow.reset();

@@ -60,6 +60,39 @@ export type ChatbotFlowDeployment =
 export type NodeChatbotBridge =
   Database["public"]["Tables"]["chatbot_node_bridges"]["Row"];
 
+export type ChatbotDeploymentAccount = {
+  address: string;
+  service: "whatsapp" | "whatsapp-web";
+  status: "connected";
+  phone_number: string | null;
+};
+
+export function useChatbotDeploymentAccounts(open: boolean) {
+  const orgId = useBoundStore((state) => state.ui.activeOrgId);
+  const userId = useBoundStore((state) => state.ui.user?.id);
+  const permissions = useChatbotPermissions();
+  return useQuery({
+    queryKey: [orgId, "chatbot_flows", "deployment-accounts", userId],
+    enabled:
+      open &&
+      !!orgId &&
+      !!userId &&
+      permissions.isSuccess &&
+      permissions.data.can_view,
+    queryFn: async ({ signal }) =>
+      (
+        await invokeChatbotManagement<{ accounts: ChatbotDeploymentAccount[] }>(
+          `deployment-accounts?organization_id=${encodeURIComponent(orgId!)}`,
+          undefined,
+          "GET",
+          signal,
+        )
+      ).accounts,
+    staleTime: 0,
+    refetchOnWindowFocus: true,
+  });
+}
+
 export function useNodeChatbotBridges(flowId: string) {
   const orgId = useBoundStore((state) => state.ui.activeOrgId);
   const userId = useBoundStore((state) => state.ui.user?.id);

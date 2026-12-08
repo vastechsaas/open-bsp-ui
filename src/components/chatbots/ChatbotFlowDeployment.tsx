@@ -8,12 +8,15 @@ import {
   X,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
-import type { OrganizationAddressRow } from "@/supabase/client";
 import type {
   ChatbotFlowDeployment,
   ChatbotFlowVersion,
+  ChatbotDeploymentAccount,
 } from "@/queries/useChatbotFlows";
-import { useNodeChatbotBridges, useRetryNodeChatbotBridge } from "@/queries/useChatbotFlows";
+import {
+  useNodeChatbotBridges,
+  useRetryNodeChatbotBridge,
+} from "@/queries/useChatbotFlows";
 
 export function ChatbotFlowDeploymentDialog({
   open,
@@ -24,6 +27,7 @@ export function ChatbotFlowDeploymentDialog({
   loading,
   error,
   actionError,
+  capabilityErrors,
   pending,
   onClose,
   onRetry,
@@ -34,10 +38,11 @@ export function ChatbotFlowDeploymentDialog({
   flowId: string;
   deployments: ChatbotFlowDeployment[];
   versions: ChatbotFlowVersion[];
-  addresses: OrganizationAddressRow[];
+  addresses: ChatbotDeploymentAccount[];
   loading: boolean;
   error: boolean;
   actionError: boolean;
+  capabilityErrors?: Array<{ node_id?: string; message: string }>;
   pending: boolean;
   onClose: () => void;
   onRetry: () => void;
@@ -61,7 +66,11 @@ export function ChatbotFlowDeploymentDialog({
 
   useEffect(() => {
     if (!open) return;
-    setOrganizationAddress((current) => current || addresses[0]?.address || "");
+    setOrganizationAddress((current) =>
+      addresses.some((a) => a.address === current)
+        ? current
+        : addresses[0]?.address || "",
+    );
     setVersionId((current) => current || publishedVersions[0]?.id || "");
   }, [addresses, open, publishedVersions]);
 
@@ -75,7 +84,15 @@ export function ChatbotFlowDeploymentDialog({
 
   if (!open) return null;
 
-  const canActivate = Boolean(organizationAddress && versionId);
+  const selectedAccount = addresses.find(
+    (a) => a.address === organizationAddress,
+  );
+  const linkedDevice = selectedAccount?.service === "whatsapp-web";
+  const canActivate =
+    !loading &&
+    !error &&
+    !!selectedAccount &&
+    publishedVersions.some((v) => v.id === versionId);
 
   return (
     <div
@@ -139,21 +156,58 @@ export function ChatbotFlowDeploymentDialog({
           </div>
         ) : (
           <>
-            {(bridges.data ?? []).filter(bridge => bridge.engine !== "native").map(bridge => (
-              <div key={`node-${bridge.organization_address}`} className="mt-[14px] rounded-xl border border-border bg-muted/40 p-[12px] text-[12px]">
-                <div className="font-medium">Node · {bridge.organization_address}</div>
-                <div className="mt-[4px] text-muted-foreground">{t("Sincronización")}: {bridge.sync_status}</div>
-                {bridge.last_error && <div role="alert" className="mt-[5px] text-destructive">{bridge.last_error}</div>}
-                <div className="mt-[8px] flex gap-[8px]">
-                  {bridge.request_id && ["failed", "pending", "syncing"].includes(bridge.sync_status) &&
-                    <button type="button" className="rounded-full border border-border px-[11px] py-[6px]" disabled={retryBridge.isPending || pending}
-                      onClick={() => retryBridge.mutate(bridge.request_id!)}>{t("Reintentar")}</button>}
-                  {bridge.engine === "node" && <button type="button" disabled={pending} className="rounded-full border border-border px-[11px] py-[6px]"
-                    onClick={() => onDeactivate(bridge.organization_address)}>{t("Desactivar")}</button>}
+            {(bridges.data ?? [])
+              .filter((bridge) => bridge.engine !== "native")
+              .map((bridge) => (
+                <div
+                  key={`node-${bridge.organization_address}`}
+                  className="mt-[14px] rounded-xl border border-border bg-muted/40 p-[12px] text-[12px]"
+                >
+                  <div className="font-medium">
+                    Node · {bridge.organization_address}
+                  </div>
+                  <div className="mt-[4px] text-muted-foreground">
+                    {t("Sincronización")}: {bridge.sync_status}
+                  </div>
+                  {bridge.last_error && (
+                    <div role="alert" className="mt-[5px] text-destructive">
+                      {bridge.last_error}
+                    </div>
+                  )}
+                  <div className="mt-[8px] flex gap-[8px]">
+                    {bridge.request_id &&
+                      ["failed", "pending", "syncing"].includes(
+                        bridge.sync_status,
+                      ) && (
+                        <button
+                          type="button"
+                          className="rounded-full border border-border px-[11px] py-[6px]"
+                          disabled={retryBridge.isPending || pending}
+                          onClick={() => retryBridge.mutate(bridge.request_id!)}
+                        >
+                          {t("Reintentar")}
+                        </button>
+                      )}
+                    {bridge.engine === "node" && (
+                      <button
+                        type="button"
+                        disabled={pending}
+                        className="rounded-full border border-border px-[11px] py-[6px]"
+                        onClick={() =>
+                          onDeactivate(bridge.organization_address)
+                        }
+                      >
+                        {t("Desactivar")}
+                      </button>
+                    )}
+                  </div>
+                  {retryBridge.isError && (
+                    <p role="alert" className="mt-[5px] text-destructive">
+                      {retryBridge.error.message}
+                    </p>
+                  )}
                 </div>
-                {retryBridge.isError && <p role="alert" className="mt-[5px] text-destructive">{retryBridge.error.message}</p>}
-              </div>
-            ))}
+              ))}
             {deployments.length > 0 && (
               <div className="mt-[18px] space-y-[7px]">
                 <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
@@ -195,8 +249,13 @@ export function ChatbotFlowDeploymentDialog({
 
             <div className="mt-[18px] grid gap-[12px] sm:grid-cols-2">
               <DeploymentField label={t("Motor de ejecución")}>
-                <select value={engine} onChange={event => setEngine(event.target.value as "native" | "node")}
-                  className="h-[40px] w-full rounded-lg border border-border bg-background px-[10px] text-[12px]">
+                <select
+                  value={engine}
+                  onChange={(event) =>
+                    setEngine(event.target.value as "native" | "node")
+                  }
+                  className="h-[40px] w-full rounded-lg border border-border bg-background px-[10px] text-[12px]"
+                >
                   {/* <option value="native">{t("Nativo")}</option> */}
                   <option value="node">Node</option>
                 </select>
@@ -205,13 +264,17 @@ export function ChatbotFlowDeploymentDialog({
                 <select
                   value={organizationAddress}
                   className="h-[40px] w-full rounded-lg border border-border bg-background px-[10px] text-[12px]"
-                  onChange={(event) =>
-                    setOrganizationAddress(event.target.value)
-                  }
+                  onChange={(event) => {
+                    setOrganizationAddress(event.target.value);
+                    setEngine("node");
+                  }}
                 >
                   {addresses.map((address) => (
                     <option key={address.address} value={address.address}>
-                      {address.address}
+                      {address.service === "whatsapp-web"
+                        ? "WhatsApp Web"
+                        : "Cloud API"}{" "}
+                      · {address.phone_number ?? address.address}
                     </option>
                   ))}
                 </select>
@@ -231,8 +294,7 @@ export function ChatbotFlowDeploymentDialog({
               </DeploymentField>
             </div>
 
-            {addresses.length === 0 ||
-            publishedVersions.length === 0 ? (
+            {addresses.length === 0 || publishedVersions.length === 0 ? (
               <div className="mt-[14px] rounded-lg border border-amber-500/30 bg-amber-500/8 px-[11px] py-[9px] text-[11px] text-amber-600 dark:text-amber-400">
                 {t(
                   "Necesitás un número de WhatsApp conectado y una versión publicada.",
@@ -240,6 +302,13 @@ export function ChatbotFlowDeploymentDialog({
               </div>
             ) : null}
 
+            {linkedDevice && (
+              <p className="mt-[10px] text-[11px] text-muted-foreground">
+                {t(
+                  "WhatsApp Web usa Node y admite texto y menús numerados. Los nodos no compatibles impiden la activación.",
+                )}
+              </p>
+            )}
             {actionError && (
               <div
                 role="alert"
@@ -247,6 +316,18 @@ export function ChatbotFlowDeploymentDialog({
               >
                 {t(
                   "No se pudo cambiar la activación. Revisá las opciones e intentá nuevamente.",
+                )}
+                {!!capabilityErrors?.length && (
+                  <ul className="mt-[6px] list-disc pl-[16px]">
+                    {capabilityErrors.map((issue, index) => (
+                      <li key={`${issue.node_id ?? "flow"}-${index}`}>
+                        {issue.node_id ? `${issue.node_id}: ` : ""}
+                        {t(
+                          "Este nodo no es compatible con WhatsApp Web. Usá texto o un menú numerado.",
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
             )}
@@ -265,7 +346,11 @@ export function ChatbotFlowDeploymentDialog({
                 disabled={pending || !canActivate}
                 className="primary flex min-w-[112px] items-center justify-center gap-[7px] px-[16px] py-[8px] text-[12px] disabled:opacity-50"
                 onClick={() =>
-                  onActivate({ organizationAddress, versionId, engine })
+                  onActivate({
+                    organizationAddress,
+                    versionId,
+                    engine: linkedDevice ? "node" : engine,
+                  })
                 }
               >
                 {pending ? (
