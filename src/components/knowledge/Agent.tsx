@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { supabase } from "@/supabase/client";
 import { useTranslation } from "@/hooks/useTranslation";
 import { panel, input, primary, button } from "./styles";
+import { languageOptions, initialBehavior, toggleLanguage } from "./behavior";
 
 type Agent = {
   id: string;
@@ -28,17 +29,9 @@ export function Behavior({
 }) {
   const { translate: t } = useTranslation();
   const [version, setVersion] = useState(agent.updated_at);
-  const [form, setForm] = useState(() => ({
-    brand: "",
-    name: agent.name,
-    tone: "friendly",
-    language: "English",
-    topics: "",
-    greeting: "",
-    fallback: "",
-    enabled: false,
-    ...(agent.knowledge as Record<string, string> | null),
-  }));
+  const [form, setForm] = useState(() =>
+    initialBehavior(agent.name, agent.knowledge),
+  );
   const save = useMutation({
     mutationFn: () =>
       invoke<{ updated_at: string }>({
@@ -101,17 +94,49 @@ export function Behavior({
             ))}
           </select>
         </label>
+        <fieldset className="space-y-2">
+          <legend>{t("Idiomas permitidos")}</legend>
+          {languageOptions.map((language) => (
+            <label key={language} className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={form.languages.includes(language)}
+                disabled={
+                  form.languages.length === 1 && form.languages[0] === language
+                }
+                onChange={() => setForm(toggleLanguage(form, language))}
+              />
+              {language}
+            </label>
+          ))}
+          <p className="text-muted-foreground">
+            {t(
+              "Selecciona al menos un idioma. La IA responde en el idioma del cliente si está permitido.",
+            )}
+          </p>
+        </fieldset>
         <label>
-          {t("Idioma principal")}
+          {t("Idioma predeterminado")}
           <select
             className={input}
-            value={form.language}
-            onChange={(e) => setForm({ ...form, language: e.target.value })}
+            value={form.default_language}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                default_language: e.target
+                  .value as typeof form.default_language,
+              })
+            }
           >
-            {["English", "Urdu", "Roman Urdu"].map((k) => (
+            {form.languages.map((k) => (
               <option key={k}>{k}</option>
             ))}
           </select>
+          <p className="text-muted-foreground">
+            {t(
+              "Se usa si el idioma del cliente no está permitido o no está claro. Solo afecta las respuestas generadas con IA.",
+            )}
+          </p>
         </label>
 
         <label className="flex items-center gap-2">
