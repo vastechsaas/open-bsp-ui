@@ -3,6 +3,7 @@ import { Dropdown } from "antd";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import {
   BarChart3,
+  BookOpen,
   ChevronDown,
   LayoutTemplate,
   LayoutDashboard,
@@ -143,6 +144,17 @@ export default function Menu({ expanded, canToggle, onToggle }: MenuProps) {
           >
             <MessagesSquare className="h-[21px] w-[21px] stroke-[2]" />
           </LinkButton>
+
+          {(role === "admin" || role === "owner") && (
+            <LinkButton
+              to="/knowledge"
+              title={t("Conocimiento e IA")}
+              isActive={pathname.startsWith("/knowledge")}
+              expanded={expanded}
+            >
+              <BookOpen className="h-[21px] w-[21px]" />
+            </LinkButton>
+          )}
 
           {/* AI agents are intentionally hidden for the Meta review.
           <LinkButton
