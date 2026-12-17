@@ -1,4 +1,8 @@
 {
+  "Idiomas permitidos": "Lugha zinazoruhusiwa",
+  "Idioma predeterminado": "Lugha chaguomsingi",
+  "Selecciona al menos un idioma. La IA responde en el idioma del cliente si está permitido.": "Chagua angalau lugha moja. AI hujibu kwa lugha ya mteja ikiwa inaruhusiwa.",
+  "Se usa si el idioma del cliente no está permitido o no está claro. Solo afecta las respuestas generadas con IA.": "Hutumika ikiwa lugha ya mteja hairuhusiwi au haiko wazi. Huathiri majibu yanayozalishwa na AI pekee.",
   "Preguntas y respuestas": "Maswali na majibu",
   "Comportamiento": "Tabia",
   "Prueba": "Jaribio",

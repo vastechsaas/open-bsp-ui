@@ -1,4 +1,8 @@
 {
+  "Idiomas permitidos": "Langues autorisées",
+  "Idioma predeterminado": "Langue par défaut",
+  "Selecciona al menos un idioma. La IA responde en el idioma del cliente si está permitido.": "Sélectionnez au moins une langue. L’IA répond dans la langue du client si elle est autorisée.",
+  "Se usa si el idioma del cliente no está permitido o no está claro. Solo afecta las respuestas generadas con IA.": "Utilisée si la langue du client n’est pas autorisée ou est incertaine. Concerne uniquement les réponses générées par l’IA.",
   "Preguntas y respuestas": "Questions et réponses",
   "Comportamiento": "Comportement",
   "Prueba": "Test",
