@@ -29,6 +29,7 @@ import { Route as AuthWhatsappManagerRouteImport } from './routes/_auth/whatsapp
 import { Route as AuthStatsRouteImport } from './routes/_auth/stats'
 import { Route as AuthSettingsRouteImport } from './routes/_auth/settings'
 import { Route as AuthQuickRepliesRouteImport } from './routes/_auth/quick-replies'
+import { Route as AuthKnowledgeRouteImport } from './routes/_auth/knowledge'
 import { Route as AuthDashboardRouteImport } from './routes/_auth/dashboard'
 import { Route as PlatformOrganizationIdIndexRouteImport } from './routes/platform/$organizationId/index'
 import { Route as AuthTemplatesIndexRouteImport } from './routes/_auth/templates/index'
@@ -204,6 +205,11 @@ const AuthSettingsRoute = AuthSettingsRouteImport.update({
 const AuthQuickRepliesRoute = AuthQuickRepliesRouteImport.update({
   id: '/quick-replies',
   path: '/quick-replies',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthKnowledgeRoute = AuthKnowledgeRouteImport.update({
+  id: '/knowledge',
+  path: '/knowledge',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthDashboardRoute = AuthDashboardRouteImport.update({
@@ -646,6 +652,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof AuthDashboardRoute
+  '/knowledge': typeof AuthKnowledgeRoute
   '/quick-replies': typeof AuthQuickRepliesRoute
   '/settings': typeof AuthSettingsRouteWithChildren
   '/stats': typeof AuthStatsRouteWithChildren
@@ -743,6 +750,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof AuthDashboardRoute
+  '/knowledge': typeof AuthKnowledgeRoute
   '/quick-replies': typeof AuthQuickRepliesRoute
   '/whatsapp-manager': typeof AuthWhatsappManagerRoute
   '/login/email': typeof LoginEmailRoute
@@ -839,6 +847,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/_auth/dashboard': typeof AuthDashboardRoute
+  '/_auth/knowledge': typeof AuthKnowledgeRoute
   '/_auth/quick-replies': typeof AuthQuickRepliesRoute
   '/_auth/settings': typeof AuthSettingsRouteWithChildren
   '/_auth/stats': typeof AuthStatsRouteWithChildren
@@ -939,6 +948,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/dashboard'
+    | '/knowledge'
     | '/quick-replies'
     | '/settings'
     | '/stats'
@@ -1036,6 +1046,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/dashboard'
+    | '/knowledge'
     | '/quick-replies'
     | '/whatsapp-manager'
     | '/login/email'
@@ -1131,6 +1142,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/_auth/dashboard'
+    | '/_auth/knowledge'
     | '/_auth/quick-replies'
     | '/_auth/settings'
     | '/_auth/stats'
@@ -1379,6 +1391,13 @@ declare module '@tanstack/react-router' {
       path: '/quick-replies'
       fullPath: '/quick-replies'
       preLoaderRoute: typeof AuthQuickRepliesRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/knowledge': {
+      id: '/_auth/knowledge'
+      path: '/knowledge'
+      fullPath: '/knowledge'
+      preLoaderRoute: typeof AuthKnowledgeRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/dashboard': {
@@ -1989,6 +2008,7 @@ const AuthStatsRouteWithChildren = AuthStatsRoute._addFileChildren(
 
 interface AuthRouteChildren {
   AuthDashboardRoute: typeof AuthDashboardRoute
+  AuthKnowledgeRoute: typeof AuthKnowledgeRoute
   AuthQuickRepliesRoute: typeof AuthQuickRepliesRoute
   AuthSettingsRoute: typeof AuthSettingsRouteWithChildren
   AuthStatsRoute: typeof AuthStatsRouteWithChildren
@@ -2036,6 +2056,7 @@ interface AuthRouteChildren {
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthDashboardRoute: AuthDashboardRoute,
+  AuthKnowledgeRoute: AuthKnowledgeRoute,
   AuthQuickRepliesRoute: AuthQuickRepliesRoute,
   AuthSettingsRoute: AuthSettingsRouteWithChildren,
   AuthStatsRoute: AuthStatsRouteWithChildren,

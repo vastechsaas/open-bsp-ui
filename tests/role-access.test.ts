@@ -7,6 +7,16 @@ import {
   roleAccess,
 } from "../src/utils/RoleAccess.ts";
 
+void test("Knowledge is only available to owners and administrators", () => {
+  for (const role of ["owner", "admin"] as const) {
+    assert.equal(canAccessPath(role, "/knowledge"), true);
+  }
+  for (const role of ["supervisor", "member", "agent", null] as const) {
+    assert.equal(canAccessPath(role, "/knowledge"), false);
+    assert.equal(canAccessPath(role, "/knowledge/preview"), false);
+  }
+});
+
 void test("Supervisor navigation contains only oversight workspaces", () => {
   assert.deepEqual(roleAccess.supervisor, [
     "dashboard",

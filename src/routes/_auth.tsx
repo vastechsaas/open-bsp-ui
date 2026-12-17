@@ -135,6 +135,7 @@ function AppLayout() {
   const isStatsRoute = pathname.startsWith("/stats");
   const isFullscreenWorkspaceRoute = isChatbotEditorPath(pathname);
   const isWorkspaceRoute =
+    pathname === "/knowledge" ||
     isDashboardWorkspacePath(pathname) ||
     isCampaignWorkspacePath(pathname) ||
     isChatbotWorkspacePath(pathname) ||
