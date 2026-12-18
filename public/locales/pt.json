@@ -1,4 +1,13 @@
 {
+  "Funciones e integraciones": "Recursos e integrações",
+  "Módulo de IA": "Módulo de IA",
+  "Módulo de IA no disponible": "Módulo de IA indisponível",
+  "El superadministrador deshabilitó el módulo de IA. La configuración y el conocimiento se conservan.": "O superadministrador desativou o módulo de IA. As configurações e o conhecimento são preservados.",
+  "WhatsApp Web está deshabilitado. No se permiten nuevas conexiones, mensajes salientes ni chatbots. Los mensajes entrantes y el historial se conservan.": "O WhatsApp Web está desativado. Novas conexões, mensagens de saída e chatbots estão bloqueados. Mensagens recebidas e histórico são preservados.",
+  "WhatsApp Web está deshabilitado. Los mensajes entrantes y el historial siguen disponibles; no se pueden enviar mensajes.": "O WhatsApp Web está desativado. Mensagens recebidas e histórico continuam disponíveis; o envio está bloqueado.",
+  "Controla Agentes de IA, preguntas y respuestas, documentos, comportamiento y pruebas. Deshabilitar detiene las respuestas de IA y las llamadas de pago; los datos se conservan.": "Controla Agentes de IA, perguntas e respostas, documentos, comportamento e testes. Desativar interrompe respostas de IA e chamadas pagas; os dados são preservados.",
+  "Deshabilitar bloquea nuevas conexiones, mensajes salientes y chatbots. Conserva la sesión vinculada, los mensajes entrantes y el historial.": "Desativar bloqueia novas conexões, mensagens de saída e chatbots. A sessão vinculada, as mensagens recebidas e o histórico são preservados.",
+  "WhatsApp Web deshabilitado detiene nuevas conexiones, mensajes salientes y chatbots. IA deshabilitada detiene respuestas y pruebas de pago. Las sesiones, los mensajes entrantes, el historial y la configuración se conservan. El trabajo ya autorizado puede finalizar.": "Desativar WhatsApp Web interrompe novas conexões, mensagens de saída e chatbots. Desativar IA interrompe respostas de IA e testes pagos. Sessões, mensagens recebidas, histórico e configurações são preservados. O trabalho já autorizado pode terminar.",
   "Subiendo": "Enviando",
   "Extrayendo texto": "Extraindo texto",
   "Listo para revisar": "Pronto para revisão",

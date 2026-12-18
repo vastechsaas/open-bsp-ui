@@ -1,4 +1,13 @@
 {
+  "Funciones e integraciones": "Vipengele na miunganisho",
+  "Módulo de IA": "Moduli ya AI",
+  "Módulo de IA no disponible": "Moduli ya AI haipatikani",
+  "El superadministrador deshabilitó el módulo de IA. La configuración y el conocimiento se conservan.": "Msimamizi mkuu amezima moduli ya AI. Mipangilio na maarifa yamehifadhiwa.",
+  "WhatsApp Web está deshabilitado. No se permiten nuevas conexiones, mensajes salientes ni chatbots. Los mensajes entrantes y el historial se conservan.": "WhatsApp Web imezimwa. Miunganisho mipya, ujumbe unaotumwa na chatbot zimezuiwa. Ujumbe unaoingia na historia vimehifadhiwa.",
+  "WhatsApp Web está deshabilitado. Los mensajes entrantes y el historial siguen disponibles; no se pueden enviar mensajes.": "WhatsApp Web imezimwa. Ujumbe unaoingia na historia bado vinapatikana; kutuma kumezuiwa.",
+  "Controla Agentes de IA, preguntas y respuestas, documentos, comportamiento y pruebas. Deshabilitar detiene las respuestas de IA y las llamadas de pago; los datos se conservan.": "Hudhibiti mawakala wa AI, maswali na majibu, hati, tabia na majaribio. Kuzima husimamisha majibu ya AI na miito ya kulipia; data huhifadhiwa.",
+  "Deshabilitar bloquea nuevas conexiones, mensajes salientes y chatbots. Conserva la sesión vinculada, los mensajes entrantes y el historial.": "Kuzima huzuia miunganisho mipya, ujumbe unaotumwa na chatbot. Kikao kilichounganishwa, ujumbe unaoingia na historia huhifadhiwa.",
+  "WhatsApp Web deshabilitado detiene nuevas conexiones, mensajes salientes y chatbots. IA deshabilitada detiene respuestas y pruebas de pago. Las sesiones, los mensajes entrantes, el historial y la configuración se conservan. El trabajo ya autorizado puede finalizar.": "Kuzima WhatsApp Web husimamisha miunganisho mipya, ujumbe unaotumwa na chatbot. Kuzima AI husimamisha majibu ya AI na majaribio ya kulipia. Vikao, ujumbe unaoingia, historia na mipangilio huhifadhiwa. Kazi iliyoidhinishwa tayari inaweza kukamilika.",
   "Subiendo": "Inapakiwa",
   "Extrayendo texto": "Inatoa maandishi",
   "Listo para revisar": "Tayari kukaguliwa",

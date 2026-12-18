@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "@tanstack/react-router";
 import {
   BarChart3,
   BookOpen,
+  Bot,
   ChevronDown,
   LayoutTemplate,
   LayoutDashboard,
@@ -66,7 +67,7 @@ export default function Menu({ expanded, canToggle, onToggle }: MenuProps) {
   const integrationAvailability = useIntegrationAvailability();
   const anyIntegration =
     integrationAvailability.isSuccess &&
-    integrationAvailability.data.integrations.some((item) => item.enabled);
+    integrationAvailability.data.integrations.some((item) => item.id !== "ai" && item.enabled);
   const showTools =
     (anyIntegration && canAccessNavigation(role, "integrations")) ||
     (isVisibleNavigationPath("/stats") && canAccessNavigation(role, "stats"));
@@ -152,7 +153,7 @@ export default function Menu({ expanded, canToggle, onToggle }: MenuProps) {
             <MessagesSquare className="h-[21px] w-[21px] stroke-[2]" />
           </LinkButton>
 
-          {(role === "admin" || role === "owner") && (
+          {(role === "admin" || role === "owner") && integrationEnabled(integrationAvailability.data, "ai") && (
             <LinkButton
               to="/knowledge"
               title={t("Conocimiento e IA")}
@@ -163,16 +164,14 @@ export default function Menu({ expanded, canToggle, onToggle }: MenuProps) {
             </LinkButton>
           )}
 
-          {/* AI agents are intentionally hidden for the Meta review.
-          <LinkButton
+          {(role === "admin" || role === "owner") && integrationEnabled(integrationAvailability.data, "ai") && <LinkButton
             to="/agents"
             title={t("Agentes")}
             isActive={pathname.startsWith("/agents")}
             expanded={expanded}
           >
             <Bot className="h-[21px] w-[21px] stroke-[2]" />
-          </LinkButton>
-          */}
+          </LinkButton>}
 
           <LinkButton
             to="/contacts"
