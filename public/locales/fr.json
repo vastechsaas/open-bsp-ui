@@ -2020,7 +2020,7 @@
   "Al guardar este borrador se eliminarán su vencimiento y velocidad personalizados. Usará los límites de la organización.": "Enregistrer ce brouillon supprime son ancienne échéance et sa vitesse personnalisée. Il utilisera les limites de l’organisation.",
   "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "Lorsque le quota est épuisé, les envois attendent et reprennent automatiquement selon les horaires et limites.",
   "Responder públicamente": "Répondre publiquement",
-  "Vinculá WhatsApp para responder manualmente desde el Centro de chat. No incluye campañas, plantillas, chatbots ni historial anterior.": "Associez WhatsApp pour répondre manuellement depuis le centre de discussion. Campagnes, modèles, chatbots et ancien historique ne sont pas inclus.",
+  "Vinculá WhatsApp para responder desde el Centro de chat. Los chatbots de texto requieren activación por cuenta. No incluye campañas, plantillas ni historial anterior.": "Associez WhatsApp pour répondre depuis le centre de discussion. Les chatbots textuels nécessitent une activation par compte. Campagnes, modèles et ancien historique ne sont pas inclus.",
   "Esta conexión no es oficial de Meta. WhatsApp puede restringir o bloquear la cuenta. Usá únicamente una cuenta de prueba autorizada.": "Cette connexion n’est pas officielle Meta. WhatsApp peut restreindre ou bloquer le compte. Utilisez uniquement un compte de test autorisé.",
   "Solo el propietario puede administrar esta conexión.": "Seul le propriétaire peut gérer cette connexion.",
   "Número de WhatsApp con código de país": "Numéro WhatsApp avec indicatif du pays",

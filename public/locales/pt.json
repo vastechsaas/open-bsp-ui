@@ -2020,7 +2020,7 @@
   "Al guardar este borrador se eliminarán su vencimiento y velocidad personalizados. Usará los límites de la organización.": "Salvar este rascunho remove seu vencimento e velocidade personalizados. Ele usará os limites da organização.",
   "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "Ao esgotar a cota, os envios aguardam e continuam automaticamente quando o horário e os limites permitirem.",
   "Responder públicamente": "Responder publicamente",
-  "Vinculá WhatsApp para responder manualmente desde el Centro de chat. No incluye campañas, plantillas, chatbots ni historial anterior.": "Vincule o WhatsApp para responder manualmente pelo Chat Center. Campanhas, modelos, chatbots e histórico anterior não estão incluídos.",
+  "Vinculá WhatsApp para responder desde el Centro de chat. Los chatbots de texto requieren activación por cuenta. No incluye campañas, plantillas ni historial anterior.": "Vincule o WhatsApp para responder pelo Chat Center. Chatbots de texto exigem ativação por conta. Campanhas, modelos e histórico anterior não estão incluídos.",
   "Esta conexión no es oficial de Meta. WhatsApp puede restringir o bloquear la cuenta. Usá únicamente una cuenta de prueba autorizada.": "Esta conexão não é oficial da Meta. O WhatsApp pode restringir ou bloquear a conta. Use apenas uma conta de teste autorizada.",
   "Solo el propietario puede administrar esta conexión.": "Somente o proprietário pode gerenciar esta conexão.",
   "Número de WhatsApp con código de país": "Número do WhatsApp com código do país",

@@ -357,7 +357,7 @@ export default function CampaignForm({
         organization_address: values.organization_address,
         service: "whatsapp",
         created_by: campaign?.created_by || createdBy || null,
-        template: selectedTemplate as unknown as Json,
+        template: selectedTemplate as unknown as NonNullable<Json>,
         template_variable_mapping: mapping,
         header_media:
           mediaHeaderFormat && storedMediaMatches

@@ -2042,7 +2042,7 @@
   "Al guardar este borrador se eliminarán su vencimiento y velocidad personalizados. Usará los límites de la organización.": "Saving this draft removes its previous deadline and custom speed. It will use the organization's limits.",
   "Al agotar el cupo, los envíos esperan y continúan automáticamente cuando el horario y los límites lo permitan.": "When the budget is exhausted, sending waits and resumes automatically when the hours and limits allow.",
   "Responder públicamente": "Reply publicly",
-  "Vinculá WhatsApp para responder manualmente desde el Centro de chat. No incluye campañas, plantillas, chatbots ni historial anterior.": "Link WhatsApp to reply manually from Chat Center. Campaigns, templates, chatbots and earlier history are not included.",
+  "Vinculá WhatsApp para responder desde el Centro de chat. Los chatbots de texto requieren activación por cuenta. No incluye campañas, plantillas ni historial anterior.": "Link WhatsApp to reply from Chat Center. Text chatbots require per-account activation. Campaigns, templates and earlier history are not included.",
   "Esta conexión no es oficial de Meta. WhatsApp puede restringir o bloquear la cuenta. Usá únicamente una cuenta de prueba autorizada.": "This is not an official Meta connection. WhatsApp may restrict or ban the account. Use only an authorized test account.",
   "Solo el propietario puede administrar esta conexión.": "Only the Owner can manage this connection.",
   "Número de WhatsApp con código de país": "WhatsApp number with country code",

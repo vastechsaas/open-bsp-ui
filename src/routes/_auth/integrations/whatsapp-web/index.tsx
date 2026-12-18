@@ -229,7 +229,7 @@ function Connection({
       <SectionBody className="gap-5">
         <p className="text-sm text-muted-foreground">
           {t(
-            "Vinculá WhatsApp para responder manualmente desde el Centro de chat. No incluye campañas, plantillas, chatbots ni historial anterior.",
+            "Vinculá WhatsApp para responder desde el Centro de chat. Los chatbots de texto requieren activación por cuenta. No incluye campañas, plantillas ni historial anterior.",
           )}
         </p>
         <div className="rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 text-sm">

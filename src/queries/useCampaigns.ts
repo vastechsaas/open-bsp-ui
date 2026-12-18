@@ -146,7 +146,7 @@ function toRecipientRows(
     campaign_id: campaignId,
     contact_address: recipient.contact_address,
     name: recipient.name,
-    variables: recipient.variables as Json,
+    variables: recipient.variables as NonNullable<Json>,
   }));
 }
 
@@ -310,7 +310,7 @@ async function persistCampaignCarousel(
         .update({
           carousel_media: media.filter(
             (item) => !!item.storage_uri,
-          ) as unknown as Json,
+          ) as unknown as NonNullable<Json>,
         })
         .eq("organization_id", orgId)
         .eq("id", draftId)
@@ -318,7 +318,7 @@ async function persistCampaignCarousel(
         .throwOnError();
     }
   }
-  return media as unknown as Json;
+  return media as unknown as NonNullable<Json>;
 }
 
 export function useCreateCampaign() {
