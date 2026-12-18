@@ -93,7 +93,7 @@ void test("Super Admin form has toggles, explicit save, safe disabling warning, 
     "useBlocker",
     '"40001"',
     "connected_count",
-    "solicitudes de configuración ya aceptadas",
+    "El trabajo ya autorizado puede finalizar",
     "requestId",
     "onReload",
   ])

@@ -68,7 +68,7 @@ function IntegrationForm({
   return (
     <section className="mx-auto max-w-3xl space-y-5 p-4 sm:p-6">
       <header>
-        <h2 className="text-lg font-semibold">{t("Integraciones")}</h2>
+        <h2 className="text-lg font-semibold">{t("Funciones e integraciones")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {t(
             "Elegí qué integraciones puede administrar esta organización. Habilitada no significa conectada ni cambia los permisos del equipo.",
@@ -83,11 +83,13 @@ function IntegrationForm({
           >
             <div>
               <label className="font-medium" htmlFor={`integration-${row.id}`}>
-                {row.name}
+                {row.id === "ai" ? t("Módulo de IA") : row.name}
               </label>
-              <p className="mt-1 text-sm text-muted-foreground">
+              {row.id !== "ai" && <p className="mt-1 text-sm text-muted-foreground">
                 {t("Cuentas conectadas")}: {row.connected_count ?? 0}
-              </p>
+              </p>}
+              {row.id === "ai" && <p className="mt-1 max-w-lg text-sm text-muted-foreground">{t("Controla Agentes de IA, preguntas y respuestas, documentos, comportamiento y pruebas. Deshabilitar detiene las respuestas de IA y las llamadas de pago; los datos se conservan.")}</p>}
+              {row.id === "whatsapp_web" && <p className="mt-1 max-w-lg text-sm text-muted-foreground">{t("Deshabilitar bloquea nuevas conexiones, mensajes salientes y chatbots. Conserva la sesión vinculada, los mensajes entrantes y el historial.")}</p>}
               <p className="text-xs text-muted-foreground">
                 {row.enabled ? t("Habilitada") : t("Deshabilitada")}
               </p>
@@ -115,7 +117,7 @@ function IntegrationForm({
           className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-4 text-sm text-foreground"
         >
           {t(
-            "Las conexiones existentes y las solicitudes de configuración ya aceptadas continuarán. Se bloquearán las nuevas conexiones y los cambios de configuración; los mensajes y el historial no se interrumpen.",
+            "WhatsApp Web deshabilitado detiene nuevas conexiones, mensajes salientes y chatbots. IA deshabilitada detiene respuestas y pruebas de pago. Las sesiones, los mensajes entrantes, el historial y la configuración se conservan. El trabajo ya autorizado puede finalizar.",
           )}
         </p>
       )}

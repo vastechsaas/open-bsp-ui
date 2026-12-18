@@ -41,10 +41,10 @@ export default function IntegrationManagementGate({
     return (
       <div role="alert" className="space-y-3 p-6">
         <h2 className="text-lg font-semibold">
-          {t("Integración no disponible")}
+          {integration === "ai" ? t("Módulo de IA no disponible") : t("Integración no disponible")}
         </h2>
         <p className="text-sm text-muted-foreground">
-          {t(
+          {integration === "ai" ? t("El superadministrador deshabilitó el módulo de IA. La configuración y el conocimiento se conservan.") : integration === "whatsapp_web" ? t("WhatsApp Web está deshabilitado. No se permiten nuevas conexiones, mensajes salientes ni chatbots. Los mensajes entrantes y el historial se conservan.") : t(
             "El superadministrador deshabilitó la administración de esta integración. Las conexiones y los mensajes existentes continúan funcionando.",
           )}
         </p>

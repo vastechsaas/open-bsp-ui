@@ -116,5 +116,10 @@ export function useSavePlatformIntegrationAvailability(organizationId: string) {
         queryKey: [organizationId, "integration-availability"],
       });
     },
+    onError: () => {
+      // A timeout is not proof that the save failed. Reconcile with the server.
+      void client.invalidateQueries({ queryKey: ["platform-integration-availability", userId, organizationId] });
+      void client.invalidateQueries({ queryKey: [organizationId, "integration-availability"] });
+    },
   });
 }

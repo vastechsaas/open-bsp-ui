@@ -1,5 +1,7 @@
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Mic, Plus, X } from "lucide-react";
+import { useIntegrationAvailability } from "@/queries/useIntegrationAvailability";
+import { integrationEnabled } from "@/utils/IntegrationAvailabilityUtils";
 import {
   newMessage,
   pushMessageToDb,
@@ -90,6 +92,7 @@ function TemplateVarInput({
 }
 
 export default function ChatFooter() {
+  const featureAvailability = useIntegrationAvailability();
   const activeConvId = useBoundStore((store) => store.ui.activeConvId);
   const conv = useBoundStore((store) =>
     store.chat.conversations.get(store.ui.activeConvId || ""),
@@ -619,6 +622,13 @@ export default function ChatFooter() {
       translate={t}
     />
   );
+
+  if (!privateNoteMode && conv?.service === "whatsapp-web" &&
+    (!featureAvailability.isSuccess || !integrationEnabled(featureAvailability.data,"whatsapp_web"))) {
+    return <div role="status" className="mx-3 mb-3 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+      {featureAvailability.isError ? <button className="underline" onClick={() => void featureAvailability.refetch()}>{t("Reintentar")}</button> : featureAvailability.isPending ? t("Cargando…") : t("WhatsApp Web está deshabilitado. Los mensajes entrantes y el historial siguen disponibles; no se pueden enviar mensajes.")}
+    </div>;
+  }
 
   if (activeConvId && conv && !canComposePrivateNote(conv.status)) {
     return (
