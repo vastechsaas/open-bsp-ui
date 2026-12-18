@@ -6,6 +6,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 import { useCurrentAgent } from "@/queries/useAgents";
 import { supabase } from "@/supabase/client";
 import Library from "@/components/knowledge/Library";
+import Documents from "@/components/knowledge/Documents";
 import { Behavior, Preview } from "@/components/knowledge/Agent";
 import { button, input } from "@/components/knowledge/styles";
 
@@ -51,6 +52,7 @@ function Workspace({ org }: { org: string }) {
     { label: t("Preguntas y respuestas"), Icon: BookOpen },
     { label: t("Comportamiento"), Icon: SlidersHorizontal },
     { label: t("Prueba"), Icon: MessagesSquare },
+    { label: t("Documentos"), Icon: BookOpen },
   ];
 
   return (
@@ -79,6 +81,8 @@ function Workspace({ org }: { org: string }) {
         </nav>
         {tab === 0 ? (
           <Library org={org} />
+        ) : tab === 3 ? (
+          <Documents org={org} agents={agents.data ?? []} />
         ) : agents.isPending ? (
           <p>{t("Cargando…")}</p>
         ) : agents.isError ? (
