@@ -8,7 +8,15 @@ import { panel, input, button, primary } from "./styles";
 type Item =
   Database["public"]["Functions"]["list_knowledge_page"]["Returns"][number];
 type Change = Database["public"]["Functions"]["change_knowledge_entry"]["Args"];
-export default function Library({ org }: { org: string }) {
+export default function Library({
+  org,
+  documentVersion,
+  publishOptions,
+}: {
+  org: string;
+  documentVersion?: string;
+  publishOptions?: { replace_older: boolean; acknowledge_conflicts: boolean };
+}) {
   const { translate: t } = useTranslation();
   const cache = useQueryClient();
   const [page, setPage] = useState(1);
@@ -24,16 +32,26 @@ export default function Library({ org }: { org: string }) {
   const [history, setHistory] = useState<Item>();
   const [before, setBefore] = useState<number>();
   const list = useQuery({
-    queryKey: ["knowledge", org, page, size, filters],
+    queryKey: ["knowledge", org, documentVersion ?? "", page, size, filters],
     queryFn: async () => {
-      const { data } = await supabase
-        .rpc("list_knowledge_page", {
-          p_organization_id: org,
-          p_page: page,
-          p_page_size: size,
-          ...filters,
-        })
-        .throwOnError();
+      const { data } = documentVersion
+        ? await supabase
+            .rpc("list_knowledge_document_answers_page", {
+              p_organization_id: org,
+              p_version: documentVersion,
+              p_page: page,
+              p_page_size: size,
+              ...filters,
+            })
+            .throwOnError()
+        : await supabase
+            .rpc("list_knowledge_page", {
+              p_organization_id: org,
+              p_page: page,
+              p_page_size: size,
+              ...filters,
+            })
+            .throwOnError();
       return { rows: data, total: Number(data[0]?.total_count ?? 0) };
     },
   });
@@ -60,6 +78,20 @@ export default function Library({ org }: { org: string }) {
   });
   const change = useMutation({
     mutationFn: async (args: Omit<Change, "p_organization_id">) => {
+      if (documentVersion && args.p_action === "publish") {
+        await supabase
+          .rpc("manage_knowledge_document", {
+            p_organization_id: org,
+            p_action: "publish",
+            p_version: documentVersion,
+            p_payload: {
+              entries: [{ id: args.p_id, version: args.p_version }],
+              ...publishOptions,
+            },
+          })
+          .throwOnError();
+        return;
+      }
       await supabase
         .rpc("change_knowledge_entry", { ...args, p_organization_id: org })
         .throwOnError();
@@ -79,7 +111,11 @@ export default function Library({ org }: { org: string }) {
   };
   const error = change.isError && (
     <p role="alert">
-      {t("No se guardó. Actualiza la página y vuelve a intentarlo.")}
+      {documentVersion
+        ? t(
+            "No se guardó. Revisa los conflictos, la selección y la versión actual antes de publicar.",
+          )
+        : t("No se guardó. Actualiza la página y vuelve a intentarlo.")}
     </p>
   );
   const fields = [
@@ -246,15 +282,17 @@ export default function Library({ org }: { org: string }) {
         <h2 className="font-semibold text-lg">
           {t("Preguntas y respuestas")} · {list.data?.total ?? "…"}
         </h2>
-        <button
-          className={primary}
-          onClick={() => {
-            change.reset();
-            setEdit(null);
-          }}
-        >
-          + {t("Nueva pregunta")}
-        </button>
+        {!documentVersion && (
+          <button
+            className={primary}
+            onClick={() => {
+              change.reset();
+              setEdit(null);
+            }}
+          >
+            + {t("Nueva pregunta")}
+          </button>
+        )}
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {(["p_search", "p_category", "p_branch"] as const).map((key, i) => {
@@ -329,6 +367,13 @@ export default function Library({ org }: { org: string }) {
                   .filter(Boolean)
                   .join(" · ")}
               </p>
+              {"conflicts" in r && Number(r.conflicts) > 0 && (
+                <p role="status" className="text-amber-700 dark:text-amber-300">
+                  {t(
+                    "Hay respuestas publicadas con la misma pregunta. Revisa los conflictos antes de publicar.",
+                  )}
+                </p>
+              )}
               <div className="flex flex-wrap gap-2">
                 <button
                   className={button}
