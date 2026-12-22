@@ -1,6 +1,5 @@
 {
   "Comportamiento del agente": "Agent behavior",
-  "Guardar cambios": "Save changes",
   "Prueba tu agente": "Test your agent",
   "Modo de prueba": "Test mode",
   "Generar con IA": "Generate with AI",
@@ -10,7 +9,6 @@
   "Fuentes de la respuesta": "Answer sources",
   "Las fuentes aparecerán después de la prueba.": "Sources will appear after the test.",
   "Solo las respuestas publicadas están disponibles para el agente.": "Only published answers are available to your agent.",
-  "Actualizado": "Updated",
   "Funciones e integraciones": "Features and integrations",
   "Módulo de IA": "AI module",
   "Módulo de IA no disponible": "AI module unavailable",
