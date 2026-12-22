@@ -9,6 +9,7 @@ import Library from "@/components/knowledge/Library";
 import Documents from "@/components/knowledge/Documents";
 import { Behavior, Preview } from "@/components/knowledge/Agent";
 import { button, input } from "@/components/knowledge/styles";
+import "@/components/knowledge/knowledge.css";
 
 export const Route = createFileRoute("/_auth/knowledge")({ component: Page });
 function Page() {
@@ -56,12 +57,15 @@ function Workspace({ org }: { org: string }) {
   ];
 
   return (
-    <div className="flex-1 overflow-y-auto bg-muted/30">
-      <main className="mx-auto max-w-6xl p-4 sm:p-8 space-y-5 text-sm">
+    <div className="knowledge-workspace flex-1 min-w-0 overflow-y-auto bg-muted/30">
+      <main className="mx-auto max-w-7xl p-4 sm:p-8 space-y-6 text-sm">
         <h1 className="text-2xl font-semibold tracking-tight">
           {t("Conocimiento e IA")}
         </h1>
-        <nav className="flex gap-4 overflow-x-auto border-b border-border">
+        <nav
+          aria-label={t("Conocimiento e IA")}
+          className="flex gap-4 sm:gap-6 overflow-x-auto border-b border-border"
+        >
           {tabs.map(({ label, Icon }, i) => (
             <button
               key={i}
