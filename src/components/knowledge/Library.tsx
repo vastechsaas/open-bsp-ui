@@ -5,6 +5,8 @@ import DataTablePagination from "@/components/DataTablePagination";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useTranslation } from "@/hooks/useTranslation";
 import { panel, input, button, primary } from "./styles";
+import { ChevronRight } from "lucide-react";
+import { statusTone } from "./presentation";
 type Item =
   Database["public"]["Functions"]["list_knowledge_page"]["Returns"][number];
 type Change = Database["public"]["Functions"]["change_knowledge_entry"]["Args"];
@@ -294,7 +296,10 @@ export default function Library({
           </button>
         )}
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
+      <p className="text-muted-foreground">
+        {t("Solo las respuestas publicadas están disponibles para el agente.")}
+      </p>
+      <div className="knowledge-filters">
         {(["p_search", "p_category", "p_branch"] as const).map((key, i) => {
           const label = [t("Buscar"), t("Categoría"), t("Sucursal")][i];
           return (
@@ -347,88 +352,109 @@ export default function Library({
                   )}
             </p>
           )}
-          {list.data.rows.map((r) => (
-            <article
-              key={r.id}
-              className="space-y-2 border-t border-border pt-4 break-words"
+          {!!list.data.rows.length && (
+            <div
+              className="knowledge-question-grid knowledge-table-head"
+              aria-hidden="true"
             >
-              <div className="flex flex-wrap justify-between gap-2">
-                <h3 className="font-medium">{r.question}</h3>
-                <span className="rounded-md bg-muted px-2 py-1 text-xs">
+              <span>{t("Pregunta")}</span>
+              <span>{t("Categoría")}</span>
+              <span>{t("Estado")}</span>
+            </div>
+          )}
+          {list.data.rows.map((r) => (
+            <details key={r.id} className="knowledge-row">
+              <summary className="knowledge-question-grid flex flex-wrap gap-3 items-center">
+                <span className="flex items-center gap-2 min-w-0 font-semibold flex-1">
+                  <ChevronRight size={16} className="knowledge-chevron" />
+                  {r.question}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {r.category || "—"}
+                </span>
+                <span
+                  className="knowledge-badge w-fit"
+                  data-tone={statusTone(r.state)}
+                >
                   {states[r.state]} · v{r.version}
                   {r.state === "draft" && r.published_version
                     ? " · " + states.published + " v" + r.published_version
                     : ""}
                 </span>
-              </div>
-              <p className="whitespace-pre-wrap">{r.answer}</p>
-              <p className="text-xs text-muted-foreground">
-                {[r.category, r.branch, ...r.tags, r.source]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-              {"conflicts" in r && Number(r.conflicts) > 0 && (
-                <p role="status" className="text-amber-700 dark:text-amber-300">
-                  {t(
-                    "Hay respuestas publicadas con la misma pregunta. Revisa los conflictos antes de publicar.",
-                  )}
+              </summary>
+              <div className="knowledge-answer space-y-3">
+                <p className="whitespace-pre-wrap">{r.answer}</p>
+                <p className="text-xs text-muted-foreground">
+                  {[r.category, r.branch, ...r.tags, r.source]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
-              )}
-              <div className="flex flex-wrap gap-2">
-                <button
-                  className={button}
-                  onClick={() => {
-                    change.reset();
-                    setEdit(r);
-                  }}
-                >
-                  {t("Editar")}
-                </button>
-                {r.state !== "published" && (
-                  <button
-                    className={primary}
-                    disabled={change.isPending}
-                    onClick={() => {
-                      if (confirm(t("¿Publicar esta respuesta?")))
-                        change.mutate({
-                          p_action: "publish",
-                          p_id: r.id,
-                          p_version: r.version,
-                        });
-                    }}
+                {"conflicts" in r && Number(r.conflicts) > 0 && (
+                  <p
+                    role="status"
+                    className="text-amber-700 dark:text-amber-300"
                   >
-                    {t("Publicar")}
-                  </button>
+                    {t(
+                      "Hay respuestas publicadas con la misma pregunta. Revisa los conflictos antes de publicar.",
+                    )}
+                  </p>
                 )}
-                {r.state !== "disabled" && (
-                  <button
-                    className={button}
-                    disabled={change.isPending}
-                    onClick={() => {
-                      if (confirm(t("¿Desactivar esta respuesta?")))
-                        change.mutate({
-                          p_action: "disable",
-                          p_id: r.id,
-                          p_version: r.version,
-                        });
-                    }}
-                  >
-                    {t("Desactivar")}
-                  </button>
-                )}
-                {r.published_version && (
+                <div className="flex flex-wrap gap-2">
                   <button
                     className={button}
                     onClick={() => {
-                      setBefore(undefined);
-                      setHistory(r);
+                      change.reset();
+                      setEdit(r);
                     }}
                   >
-                    {t("Historial")}
+                    {t("Editar")}
                   </button>
-                )}
+                  {r.state !== "published" && (
+                    <button
+                      className={primary}
+                      disabled={change.isPending}
+                      onClick={() => {
+                        if (confirm(t("¿Publicar esta respuesta?")))
+                          change.mutate({
+                            p_action: "publish",
+                            p_id: r.id,
+                            p_version: r.version,
+                          });
+                      }}
+                    >
+                      {t("Publicar")}
+                    </button>
+                  )}
+                  {r.state !== "disabled" && (
+                    <button
+                      className={button}
+                      disabled={change.isPending}
+                      onClick={() => {
+                        if (confirm(t("¿Desactivar esta respuesta?")))
+                          change.mutate({
+                            p_action: "disable",
+                            p_id: r.id,
+                            p_version: r.version,
+                          });
+                      }}
+                    >
+                      {t("Desactivar")}
+                    </button>
+                  )}
+                  {r.published_version && (
+                    <button
+                      className={button}
+                      onClick={() => {
+                        setBefore(undefined);
+                        setHistory(r);
+                      }}
+                    >
+                      {t("Historial")}
+                    </button>
+                  )}
+                </div>
               </div>
-            </article>
+            </details>
           ))}
           <DataTablePagination
             page={page}

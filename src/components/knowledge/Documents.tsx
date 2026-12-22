@@ -7,6 +7,8 @@ import DataTablePagination from "@/components/DataTablePagination";
 import Library from "./Library";
 import { panel, input, button, primary } from "./styles";
 import { documentTypes, documentBusy, uploadMetadata } from "./document-upload";
+import { FileText, Upload, ArrowRight } from "lucide-react";
+import { statusTone } from "./presentation";
 
 type Doc =
   Database["public"]["Functions"]["list_knowledge_documents_page"]["Returns"][number];
@@ -60,6 +62,10 @@ export default function Documents({ org, agents }: Props) {
     [question, setQuestion] = useState(""),
     [answer, setAnswer] = useState("");
   const manualRequest = useRef(crypto.randomUUID());
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (selected) reviewHeading.current?.focus();
+  }, [selected]);
   const [replaceOlder, setReplaceOlder] = useState(false),
     [acknowledge, setAcknowledge] = useState(false);
   const settings = useQuery({
@@ -313,7 +319,10 @@ export default function Documents({ org, agents }: Props) {
     list.data?.rows.find((d) => d.id === selected?.id) ?? selected;
   return (
     <section className={panel}>
-      <h2 className="text-lg font-semibold">{t("Documentos")}</h2>
+      <h2 className="text-xl font-semibold flex items-center gap-3">
+        {t("Documentos")}{" "}
+        <span className="knowledge-badge">{list.data?.total ?? "…"}</span>
+      </h2>
       <p className="text-muted-foreground">
         {t(
           "Subir un documento no publica respuestas ni activa el agente. Revisa cada borrador antes de publicar.",
@@ -332,70 +341,76 @@ export default function Documents({ org, agents }: Props) {
           )}
         </p>
       ) : (
-        <form
-          className="grid gap-3 md:grid-cols-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            upload.mutate();
-          }}
-        >
-          <label>
-            {t("Título")}
-            <input
-              required
-              maxLength={160}
-              className={input}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-          </label>
-          <label>
-            {t("Archivo")}
-            <input
-              required
-              type="file"
-              accept=".pdf,.docx,.txt,.md"
-              className={input}
-              onChange={(e) => setFile(e.target.files?.[0])}
-            />
-          </label>
-          <label>
-            {t("Categoría")}
-            <input
-              maxLength={80}
-              className={input}
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            />
-          </label>
-          <label>
-            {t("Sucursal")}
-            <input
-              maxLength={120}
-              className={input}
-              value={branch}
-              onChange={(e) => setBranch(e.target.value)}
-            />
-          </label>
-          <p className="text-muted-foreground md:col-span-2">
-            {t(
-              "PDF con texto, DOCX, TXT o Markdown. Máximo 10 MiB, 100 páginas y 200.000 caracteres. Sin OCR.",
-            )}
-          </p>
-          {selected && (
-            <label className="flex items-center gap-2">
+        <details className="knowledge-doc-upload rounded-lg border border-border p-4">
+          <summary>
+            <Upload size={18} />
+            {t("Subir y extraer")}
+          </summary>
+          <form
+            className="grid gap-3 md:grid-cols-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              upload.mutate();
+            }}
+          >
+            <label>
+              {t("Título")}
               <input
-                type="checkbox"
-                checked={replacing}
-                onChange={(e) => setReplacing(e.target.checked)}
+                required
+                maxLength={160}
+                className={input}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
               />
-              {t("Crear una nueva versión del documento seleccionado")}
             </label>
-          )}
-          <button disabled={upload.isPending || !file} className={primary}>
-            {upload.isPending ? t("Subiendo…") : t("Subir y extraer")}
-          </button>
-        </form>
+            <label>
+              {t("Archivo")}
+              <input
+                required
+                type="file"
+                accept=".pdf,.docx,.txt,.md"
+                className={input}
+                onChange={(e) => setFile(e.target.files?.[0])}
+              />
+            </label>
+            <label>
+              {t("Categoría")}
+              <input
+                maxLength={80}
+                className={input}
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              />
+            </label>
+            <label>
+              {t("Sucursal")}
+              <input
+                maxLength={120}
+                className={input}
+                value={branch}
+                onChange={(e) => setBranch(e.target.value)}
+              />
+            </label>
+            <p className="text-muted-foreground md:col-span-2">
+              {t(
+                "PDF con texto, DOCX, TXT o Markdown. Máximo 10 MiB, 100 páginas y 200.000 caracteres. Sin OCR.",
+              )}
+            </p>
+            {selected && (
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={replacing}
+                  onChange={(e) => setReplacing(e.target.checked)}
+                />
+                {t("Crear una nueva versión del documento seleccionado")}
+              </label>
+            )}
+            <button disabled={upload.isPending || !file} className={primary}>
+              {upload.isPending ? t("Subiendo…") : t("Subir y extraer")}
+            </button>
+          </form>
+        </details>
       )}
       {error && <p role="alert">{explain(error.message)}</p>}
       {upload.isSuccess && (
@@ -405,7 +420,7 @@ export default function Documents({ org, agents }: Props) {
           )}
         </p>
       )}
-      <div className="flex flex-wrap gap-3">
+      <div className="knowledge-filters">
         <input
           className={input}
           placeholder={t("Buscar")}
@@ -449,23 +464,54 @@ export default function Documents({ org, agents }: Props) {
       ) : (
         <>
           {!list.data.rows.length && <p>{t("No hay documentos.")}</p>}
+          {!!list.data.rows.length && (
+            <div
+              className="knowledge-doc-grid knowledge-table-head"
+              aria-hidden="true"
+            >
+              <span>{t("Documentos")}</span>
+              <span>{t("Estado")}</span>
+              <span>{t("Actualizado")}</span>
+              <span>{t("Revisar")}</span>
+            </div>
+          )}
           {list.data.rows.map((d) => (
             <article
               key={d.id}
-              className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3"
+              className="knowledge-row knowledge-doc-grid flex flex-wrap items-center justify-between gap-3"
             >
-              <div>
-                <h3 className="font-medium">
-                  {d.title} · v{d.number}
-                </h3>
-                <p>
-                  {d.disabled ? t("Desactivado") : labels[d.state]} ·{" "}
-                  {d.answer_count} {t("Respuestas")} ·{" "}
-                  {new Date(d.updated_at).toLocaleString()}
-                </p>
+              <div className="flex gap-3 items-center min-w-0">
+                <FileText
+                  size={23}
+                  className="text-muted-foreground shrink-0"
+                />
+                <div className="min-w-0">
+                  <h3 className="font-medium">
+                    {d.title} · v{d.number}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {d.answer_count} {t("Respuestas")}
+                  </p>
+                </div>
               </div>
-              <button className={button} onClick={() => choose(d)}>
+              <span
+                className="knowledge-badge w-fit"
+                data-tone={statusTone(d.disabled ? "disabled" : d.state)}
+              >
+                {d.disabled ? t("Desactivado") : labels[d.state]}
+              </span>
+              <time
+                dateTime={d.updated_at}
+                className="text-xs text-muted-foreground"
+              >
+                {new Date(d.updated_at).toLocaleString()}
+              </time>
+              <button
+                className={button + " text-primary"}
+                onClick={() => choose(d)}
+              >
                 {t("Revisar")}
+                <ArrowRight size={15} />
               </button>
             </article>
           ))}
@@ -484,7 +530,13 @@ export default function Documents({ org, agents }: Props) {
       )}
       {selected && (
         <section className="space-y-4 border-t border-border pt-4">
-          <h3 className="font-semibold">{selected.title}</h3>
+          <h3
+            ref={reviewHeading}
+            tabIndex={-1}
+            className="font-semibold text-lg"
+          >
+            {selected.title}
+          </h3>
           <div className="flex flex-wrap gap-2">
             <button
               className={button}
