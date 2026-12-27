@@ -8,6 +8,7 @@ import useBoundStore from "@/stores/useBoundStore";
 import Menu from "@/components/Menu";
 import MobileWorkspaceNavigation from "@/components/MobileWorkspaceNavigation";
 import Chat from "@/components/Chat";
+import IncomingCallWidget from "@/components/calling/IncomingCallWidget";
 import ChatHeader from "@/components/ChatHeader";
 import ChatFooter from "@/components/ChatFooter";
 import MessagesWorkspaceHeader from "@/components/MessagesWorkspaceHeader";
@@ -271,6 +272,9 @@ function AppLayout() {
       className={`app-grid transition-[grid-template-columns] duration-200 ${showMessagesLayout ? "messages-workspace" : ""}`}
       style={viewportWidth >= 768 ? { gridTemplateColumns } : undefined}
     >
+      {workspaceReady && !redirecting && !hasPendingInvitations && (
+        <IncomingCallWidget />
+      )}
       {/* Menu - Fixed width */}
       <div
         className={
