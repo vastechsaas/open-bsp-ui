@@ -8,6 +8,32 @@ const source = (name: string) =>
     new URL("../src/components/knowledge/" + name, import.meta.url),
     "utf8",
   );
+void test("Documents appears first without changing tab content or the default selection", () => {
+  const page = readFileSync(
+    new URL("../src/routes/_auth/knowledge.tsx", import.meta.url),
+    "utf8",
+  );
+  const start = page.indexOf("const tabs = [");
+  assert(start >= 0);
+  const tabs = page.slice(start, page.indexOf("];", start));
+  const entries = [...tabs.matchAll(/id: (\d), label: t\("([^"]+)"\)/g)].map(
+    (match) => [Number(match[1]), match[2]],
+  );
+  assert.deepEqual(entries, [
+    [3, "Documentos"],
+    [0, "Preguntas y respuestas"],
+    [1, "Comportamiento"],
+    [2, "Prueba"],
+  ]);
+  assert.match(page, /tabs\.map\(\(\{ id, label, Icon \}\)/);
+  assert.match(page, /key=\{id\}/);
+  assert.match(page, /aria-pressed=\{tab === id\}/);
+  assert.match(page, /onClick=\{\(\) => setTab\(id\)\}/);
+  assert.match(page, /const \[tab, setTab\] = useState\(0\)/);
+  assert.match(page, /tab === 0 \? \(\s*<Library/);
+  assert.match(page, /tab === 3 \? \(\s*<Documents/);
+  assert.match(page, /tab === 1 \? \(\s*<Behavior/);
+});
 void test("document processing is never presented as published", () => {
   assert.equal(statusTone("ready"), "neutral");
   assert.equal(statusTone("published"), "success");

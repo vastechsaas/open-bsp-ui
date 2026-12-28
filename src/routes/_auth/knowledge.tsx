@@ -50,10 +50,10 @@ function Workspace({ org }: { org: string }) {
   });
   const current = agents.data?.find((a) => a.id === agent) ?? agents.data?.[0];
   const tabs = [
-    { label: t("Preguntas y respuestas"), Icon: BookOpen },
-    { label: t("Comportamiento"), Icon: SlidersHorizontal },
-    { label: t("Prueba"), Icon: MessagesSquare },
-    { label: t("Documentos"), Icon: BookOpen },
+    { id: 3, label: t("Documentos"), Icon: BookOpen },
+    { id: 0, label: t("Preguntas y respuestas"), Icon: BookOpen },
+    { id: 1, label: t("Comportamiento"), Icon: SlidersHorizontal },
+    { id: 2, label: t("Prueba"), Icon: MessagesSquare },
   ];
 
   return (
@@ -66,14 +66,14 @@ function Workspace({ org }: { org: string }) {
           aria-label={t("Conocimiento e IA")}
           className="flex gap-4 sm:gap-6 overflow-x-auto border-b border-border"
         >
-          {tabs.map(({ label, Icon }, i) => (
+          {tabs.map(({ id, label, Icon }) => (
             <button
-              key={i}
-              aria-pressed={tab === i}
-              onClick={() => setTab(i)}
+              key={id}
+              aria-pressed={tab === id}
+              onClick={() => setTab(id)}
               className={
                 "flex items-center gap-2 whitespace-nowrap border-b-2 px-1 py-3 " +
-                (tab === i
+                (tab === id
                   ? "border-primary text-primary"
                   : "border-transparent text-muted-foreground")
               }
