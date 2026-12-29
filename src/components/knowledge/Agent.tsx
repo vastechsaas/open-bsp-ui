@@ -216,7 +216,13 @@ export function Behavior({
 }
 type Result = {
   answer: string;
-  reason: "exact" | "clarify" | "keywords" | "no_match";
+  reason:
+    | "exact"
+    | "clarify"
+    | "keywords"
+    | "no_match"
+    | "catalog"
+    | "catalog_unavailable";
   ms: number;
   usage?: { input: number; output: number };
   evidence: {
@@ -226,7 +232,42 @@ type Result = {
     source: string;
     branch: string;
   }[];
+  catalog?: {
+    store: string;
+    available: boolean;
+    count: number;
+    limit: number;
+    fetched_at?: string;
+  };
 };
+function CatalogSource({
+  catalog,
+}: {
+  catalog: NonNullable<Result["catalog"]>;
+}) {
+  const { translate: t } = useTranslation();
+  return (
+    <div className="space-y-1 break-words">
+      <p className="font-medium">{t("Catálogo de desarrollo de Shopify")}</p>
+      <p>{catalog.store}</p>
+      {catalog.available ? (
+        <p>
+          {catalog.count} / {catalog.limit}
+        </p>
+      ) : (
+        <p>{t("Catálogo no disponible")}</p>
+      )}
+      {catalog.fetched_at && (
+        <time dateTime={catalog.fetched_at}>
+          {new Date(catalog.fetched_at).toLocaleString()}
+        </time>
+      )}
+      <p>
+        {t("Hasta 20 productos publicados. No incluye existencias ni pedidos.")}
+      </p>
+    </div>
+  );
+}
 export function Preview({ org, agent }: { org: string; agent: string }) {
   const { translate: t } = useTranslation();
   const [drafts, setDrafts] = useState(false);
@@ -261,6 +302,8 @@ export function Preview({ org, agent }: { org: string; agent: string }) {
     keywords: t("Palabras clave"),
     clarify: t("Se necesita aclaración"),
     no_match: t("Sin resultados"),
+    catalog: t("Catálogo de desarrollo de Shopify"),
+    catalog_unavailable: t("Catálogo no disponible"),
   };
   const latest = history.at(-1);
   const chatLog = useRef<HTMLDivElement>(null);
@@ -354,6 +397,14 @@ export function Preview({ org, agent }: { org: string; agent: string }) {
                 · {turn.ms} ms{" "}
                 {turn.usage &&
                   " · " + (turn.usage.input + turn.usage.output) + " tokens"}
+                {turn.catalog && (
+                  <details>
+                    <summary className="cursor-pointer py-2 text-primary">
+                      {t("Fuentes de la respuesta")}
+                    </summary>
+                    <CatalogSource catalog={turn.catalog} />
+                  </details>
+                )}
                 {turn.evidence.map((r) => (
                   <details key={r.entry_id}>
                     <summary className="cursor-pointer py-2 text-primary">
@@ -411,6 +462,8 @@ export function Preview({ org, agent }: { org: string; agent: string }) {
           <p className="text-muted-foreground">
             {t("Las fuentes aparecerán después de la prueba.")}
           </p>
+        ) : latest.catalog ? (
+          <CatalogSource catalog={latest.catalog} />
         ) : !latest.evidence.length ? (
           <p className="text-muted-foreground">{reasons[latest.reason]}</p>
         ) : (
