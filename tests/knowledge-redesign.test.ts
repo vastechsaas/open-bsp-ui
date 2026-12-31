@@ -32,7 +32,8 @@ void test("Documents appears first without changing tab content or the default s
   assert.match(page, /const \[tab, setTab\] = useState\(0\)/);
   assert.match(page, /tab === 0 \? \(\s*<Library/);
   assert.match(page, /tab === 3 \? \(\s*<Documents/);
-  assert.match(page, /tab === 1 \? \(\s*<Behavior/);
+  assert.match(page, /tab === 1 \? \(\s*<>\s*<Sources/);
+  assert.match(page, /<Behavior\s+key=\{current.id\}/);
 });
 void test("document processing is never presented as published", () => {
   assert.equal(statusTone("ready"), "neutral");

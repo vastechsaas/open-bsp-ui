@@ -7,6 +7,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 import { panel, input, button, primary } from "./styles";
 import { ChevronRight } from "lucide-react";
 import { statusTone } from "./presentation";
+import Review from "./Review";
 type Item =
   Database["public"]["Functions"]["list_knowledge_page"]["Returns"][number];
 type Change = Database["public"]["Functions"]["change_knowledge_entry"]["Args"];
@@ -299,6 +300,20 @@ export default function Library({
       <p className="text-muted-foreground">
         {t("Solo las respuestas publicadas están disponibles para el agente.")}
       </p>
+      {!documentVersion && (
+        <Review
+          org={org}
+          find={(question) => {
+            setSearch({
+              p_search: question,
+              p_category: "",
+              p_branch: "",
+              p_state: "",
+            });
+            setPage(1);
+          }}
+        />
+      )}
       <div className="knowledge-filters">
         {(["p_search", "p_category", "p_branch"] as const).map((key, i) => {
           const label = [t("Buscar"), t("Categoría"), t("Sucursal")][i];

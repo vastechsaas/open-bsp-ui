@@ -8,6 +8,7 @@ import { supabase } from "@/supabase/client";
 import Library from "@/components/knowledge/Library";
 import Documents from "@/components/knowledge/Documents";
 import { Behavior, Preview } from "@/components/knowledge/Agent";
+import Sources from "@/components/knowledge/Sources";
 import { button, input } from "@/components/knowledge/styles";
 import "@/components/knowledge/knowledge.css";
 
@@ -112,12 +113,19 @@ function Workspace({ org }: { org: string }) {
               </select>
             </label>
             {tab === 1 ? (
-              <Behavior
-                key={current.id}
-                org={org}
-                agent={current}
-                refresh={() => agents.refetch()}
-              />
+              <>
+                <Sources
+                  key={`sources:${current.id}`}
+                  org={org}
+                  agent={current.id}
+                />
+                <Behavior
+                  key={current.id}
+                  org={org}
+                  agent={current}
+                  refresh={() => agents.refetch()}
+                />
+              </>
             ) : (
               <Preview key={current.id} org={org} agent={current.id} />
             )}
