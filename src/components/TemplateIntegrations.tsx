@@ -50,7 +50,15 @@ export default function Integrations({ org }: { org: string }) {
     </>
   );
 }
-function Panel({ org, close }: { org: string; close: () => void }) {
+export function Panel({
+  org,
+  close,
+  mode,
+}: {
+  org: string;
+  close?: () => void;
+  mode?: "Integrations" | "Credentials";
+}) {
   const uid = useBoundStore((s) => s.ui.user?.id);
   const cache = useQueryClient();
   const [issued, setIssued] = useState<{
@@ -152,171 +160,163 @@ function Panel({ org, close }: { org: string; close: () => void }) {
     setName("");
     setKey("");
   }
-  return (
-    <Modal
-      open
-      width={680}
-      title={"Template API integrations · " + org}
-      footer={null}
-      onCancel={close}
-      closable={!save.isPending}
-      maskClosable={false}
-      keyboard={!save.isPending}
-    >
-      <div className="space-y-3">
-        <Alert
-          type="info"
-          message="Client secrets issue five-minute test tokens. Public-key registration stays suspended. No messages are sent."
-        />
-        {issued ? (
-          <div className="space-y-3 break-all">
-            <strong>Save this secret now. It cannot be shown again.</strong>
-            <p>
-              Client ID: <code>{issued.client_id}</code>
-            </p>
-            <p>
-              Client secret: <code>{issued.client_secret}</code>
-            </p>
-            <p>
-              Store it in your backend secret manager, never in a browser app.
-            </p>
-            <Button onClick={() => setIssued(undefined)}>Done</Button>
-          </div>
-        ) : choice ? (
-          <>
-            <strong>
-              {labels[choice.action]} · {choice.row?.name}
-            </strong>
-            {(choice.action === "create" || choice.action === "secret") && (
-              <Input
-                placeholder="Integration name"
-                maxLength={80}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+  const body = (
+    <div className="space-y-3">
+      <Alert
+        type="info"
+        message="Client secrets issue five-minute test tokens. Public-key registration stays suspended. No messages are sent."
+      />
+      {issued ? (
+        <div className="space-y-3 break-all">
+          <strong>Save this secret now. It cannot be shown again.</strong>
+          <p>
+            Client ID: <code>{issued.client_id}</code>
+          </p>
+          <p>
+            Client secret: <code>{issued.client_secret}</code>
+          </p>
+          <p>
+            Store it in your backend secret manager, never in a browser app.
+          </p>
+          <Button onClick={() => setIssued(undefined)}>Done</Button>
+        </div>
+      ) : choice ? (
+        <>
+          <strong>
+            {labels[choice.action]} · {choice.row?.name}
+          </strong>
+          {(choice.action === "create" || choice.action === "secret") && (
+            <Input
+              placeholder="Integration name"
+              maxLength={80}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          )}
+          {(choice.action === "create" || choice.action === "rotate") && (
+            <label>
+              RSA-2048 public JWK only (e = AQAB). Never paste a private key.
+              <Input.TextArea
+                autoComplete="off"
+                rows={5}
+                value={key}
+                onChange={(e) => setKey(e.target.value)}
               />
-            )}
-            {(choice.action === "create" || choice.action === "rotate") && (
-              <label>
-                RSA-2048 public JWK only (e = AQAB). Never paste a private key.
-                <Input.TextArea
-                  autoComplete="off"
-                  rows={5}
-                  value={key}
-                  onChange={(e) => setKey(e.target.value)}
-                />
-              </label>
-            )}
-            <p>
-              {choice.action === "renew"
-                ? "Rotation activates this client and invalidates its previous secret and tokens."
-                : choice.action === "secret"
-                  ? "Creates an active client. Organization API access must be enabled."
-                  : "Pending sends will be held. Rotation retires the previous key."}
-              Revocation cannot be undone. Releasing a hold does not resume
-              sending.
-            </p>
-            {save.isError && (
-              <Alert
-                type="error"
-                message="Could not confirm. Check API access and refresh before retrying. If a secret was lost, rotate it."
-              />
-            )}
-            <Button disabled={save.isPending} onClick={() => choose()}>
-              Back
-            </Button>
+            </label>
+          )}
+          <p>
+            {choice.action === "renew"
+              ? "Rotation activates this client and invalidates its previous secret and tokens."
+              : choice.action === "secret"
+                ? "Creates an active client. Organization API access must be enabled."
+                : "Pending sends will be held. Rotation retires the previous key."}
+            Revocation cannot be undone. Releasing a hold does not resume
+            sending.
+          </p>
+          {save.isError && (
+            <Alert
+              type="error"
+              message="Could not confirm. Check API access and refresh before retrying. If a secret was lost, rotate it."
+            />
+          )}
+          <Button disabled={save.isPending} onClick={() => choose()}>
+            Back
+          </Button>
+          <Button
+            danger={choice.action === "revoke"}
+            loading={save.isPending}
+            disabled={
+              (choice.action === "create" || choice.action === "secret") &&
+              !name.trim()
+            }
+            onClick={() => save.mutate(choice)}
+          >
+            Confirm
+          </Button>
+        </>
+      ) : (
+        <>
+          {log ? (
             <Button
-              danger={choice.action === "revoke"}
-              loading={save.isPending}
-              disabled={
-                (choice.action === "create" || choice.action === "secret") &&
-                !name.trim()
-              }
-              onClick={() => save.mutate(choice)}
+              onClick={() => {
+                setPage(1);
+                setLog(undefined);
+              }}
             >
-              Confirm
+              Back · {log.name}
             </Button>
-          </>
-        ) : (
-          <>
-            {log ? (
-              <Button
-                onClick={() => {
+          ) : (
+            <>
+              <Input.Search
+                allowClear
+                placeholder="Name or exact client ID"
+                onSearch={(v) => {
+                  setTerm(v.trim());
                   setPage(1);
-                  setLog(undefined);
                 }}
-              >
-                Back · {log.name}
-              </Button>
-            ) : (
-              <>
-                <Input.Search
-                  allowClear
-                  placeholder="Name or exact client ID"
-                  onSearch={(v) => {
-                    setTerm(v.trim());
-                    setPage(1);
-                  }}
-                />
-                {list.isSuccess && (
-                  <>
-                    <Button
-                      type="primary"
-                      onClick={() => choose({ action: "secret" })}
-                    >
-                      Create client secret
-                    </Button>
-                    <Button onClick={() => choose({ action: "create" })}>
-                      Register public key
-                    </Button>
-                  </>
-                )}
-              </>
-            )}
-            {list.isError ? (
-              <Alert type="error" message="Unable to load integrations." />
-            ) : list.isPending ? (
-              <p>Loading…</p>
-            ) : (
-              <>
-                {!list.data.rows.length && <p>No results</p>}
-                {list.data.rows.map((row) => (
-                  <article
-                    key={row.id}
-                    className="space-y-2 rounded-lg border p-3 break-words"
+              />
+              {list.isSuccess && (
+                <>
+                  <Button
+                    type="primary"
+                    onClick={() => choose({ action: "secret" })}
                   >
-                    {log ? (
-                      <>
-                        <strong>{row.action}</strong> ·{" "}
-                        {new Date(row.time).toLocaleString()}
-                        <p>Actor: {row.actor}</p>
-                        {row.key && <p>Key ID: {row.key}</p>}
-                      </>
-                    ) : (
-                      <>
-                        <strong>{row.name}</strong> · {row.status}{" "}
-                        {row.hold && "· Admin hold"}{" "}
-                        {!row.enabled && "· Organization API disabled"}
-                        <p>Client ID: {row.client}</p>
-                        <p>Key ID: {row.key ?? "None"}</p>
-                        <p>
-                          Requests: {row.requests} · Last:{" "}
-                          {row.last
-                            ? new Date(row.last).toLocaleString()
-                            : "Never"}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          <Button
-                            onClick={() => {
-                              setPage(1);
-                              setLog(row);
-                            }}
-                          >
-                            Audit log
-                          </Button>
-                          {row.status !== "revoked" &&
-                            (!row.hold || row.admin) && (
-                              <>
-                                {row.enabled && !row.hold && (
+                    Create client secret
+                  </Button>
+                  <Button onClick={() => choose({ action: "create" })}>
+                    Register public key
+                  </Button>
+                </>
+              )}
+            </>
+          )}
+          {list.isError ? (
+            <Alert type="error" message="Unable to load integrations." />
+          ) : list.isPending ? (
+            <p>Loading…</p>
+          ) : (
+            <>
+              {!list.data.rows.length && <p>No results</p>}
+              {list.data.rows.map((row) => (
+                <article
+                  key={row.id}
+                  className="space-y-2 rounded-lg border p-3 break-words"
+                >
+                  {log ? (
+                    <>
+                      <strong>{row.action}</strong> ·{" "}
+                      {new Date(row.time).toLocaleString()}
+                      <p>Actor: {row.actor}</p>
+                      {row.key && <p>Key ID: {row.key}</p>}
+                    </>
+                  ) : (
+                    <>
+                      <strong>{row.name}</strong> · {row.status}{" "}
+                      {row.hold && "· Admin hold"}{" "}
+                      {!row.enabled && "· Organization API disabled"}
+                      <p>Client ID: {row.client}</p>
+                      <p>Key ID: {row.key ?? "None"}</p>
+                      <p>
+                        Requests: {row.requests} · Last:{" "}
+                        {row.last
+                          ? new Date(row.last).toLocaleString()
+                          : "Never"}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          onClick={() => {
+                            setPage(1);
+                            setLog(row);
+                          }}
+                        >
+                          Audit log
+                        </Button>
+                        {row.status !== "revoked" &&
+                          (!row.hold || row.admin) && (
+                            <>
+                              {mode !== "Integrations" &&
+                                row.enabled &&
+                                !row.hold && (
                                   <Button
                                     onClick={() =>
                                       choose({
@@ -330,6 +330,7 @@ function Panel({ org, close }: { org: string; close: () => void }) {
                                       : "Rotate key"}
                                   </Button>
                                 )}
+                              {mode !== "Credentials" && (
                                 <Button
                                   onClick={() =>
                                     choose({
@@ -342,34 +343,50 @@ function Panel({ org, close }: { org: string; close: () => void }) {
                                 >
                                   {row.hold ? "Release admin hold" : "Suspend"}
                                 </Button>
-                                <Button
-                                  danger
-                                  onClick={() =>
-                                    choose({ row, action: "revoke" })
-                                  }
-                                >
-                                  Revoke
-                                </Button>
-                              </>
-                            )}
-                        </div>
-                      </>
-                    )}
-                  </article>
-                ))}
-                <Pagination
-                  hideOnSinglePage
-                  showSizeChanger={false}
-                  current={page}
-                  pageSize={10}
-                  total={list.data.total}
-                  onChange={setPage}
-                />
-              </>
-            )}
-          </>
-        )}
-      </div>
+                              )}
+                              <Button
+                                danger
+                                onClick={() =>
+                                  choose({ row, action: "revoke" })
+                                }
+                              >
+                                Revoke
+                              </Button>
+                            </>
+                          )}
+                      </div>
+                    </>
+                  )}
+                </article>
+              ))}
+              <Pagination
+                hideOnSinglePage
+                showSizeChanger={false}
+                current={page}
+                pageSize={10}
+                total={list.data.total}
+                onChange={setPage}
+              />
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+  return mode ? (
+    body
+  ) : (
+    <Modal
+      open
+      width={680}
+      title={"Template API integrations · " + org}
+      footer={null}
+      onCancel={close}
+      closable={!save.isPending}
+      maskClosable={false}
+      keyboard={!save.isPending}
+    >
+      {body}
     </Modal>
   );
 }

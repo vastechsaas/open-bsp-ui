@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "@tanstack/react-router";
 import {
   BarChart3,
   BookOpen,
+  CodeXml,
   Bot,
   ChevronDown,
   LayoutTemplate,
@@ -31,6 +32,7 @@ import { isVisibleNavigationPath } from "@/utils/UiVisibility";
 import { useChatbotPermissions } from "@/queries/useModulePermissions";
 import { useIntegrationAvailability } from "@/queries/useIntegrationAvailability";
 import { integrationEnabled } from "@/utils/IntegrationAvailabilityUtils";
+import { useDeveloperAccess } from "@/queries/useDeveloperAccess";
 import Avatar from "./Avatar";
 import { LinkButton } from "./LinkButton";
 
@@ -57,11 +59,14 @@ export default function Menu({ expanded, canToggle, onToggle }: MenuProps) {
   const userName = agent?.name || metadata?.name || user?.email || "?";
   const userPicture = agent?.picture || metadata?.picture;
   const role = agent?.extra?.role;
+  const developer = useDeveloperAccess();
   const chatbotPermissions = useChatbotPermissions();
   const integrationAvailability = useIntegrationAvailability();
   const anyIntegration =
     integrationAvailability.isSuccess &&
-    integrationAvailability.data.integrations.some((item) => item.id !== "ai" && item.enabled);
+    integrationAvailability.data.integrations.some(
+      (item) => item.id !== "ai" && item.enabled,
+    );
   const showTools =
     (anyIntegration && canAccessNavigation(role, "integrations")) ||
     (isVisibleNavigationPath("/stats") && canAccessNavigation(role, "stats"));
@@ -146,25 +151,39 @@ export default function Menu({ expanded, canToggle, onToggle }: MenuProps) {
             <MessagesSquare className="h-[21px] w-[21px] stroke-[2]" />
           </LinkButton>
 
-          {(role === "admin" || role === "owner") && integrationEnabled(integrationAvailability.data, "ai") && (
+          {developer.allowed && (
             <LinkButton
-              to="/knowledge"
-              title={t("Conocimiento e IA")}
-              isActive={pathname.startsWith("/knowledge")}
+              to="/developer-api"
+              title="Developer API"
+              isActive={pathname.startsWith("/developer-api")}
               expanded={expanded}
             >
-              <BookOpen className="h-[21px] w-[21px]" />
+              <CodeXml className="h-[21px] w-[21px]" />
             </LinkButton>
           )}
+          {(role === "admin" || role === "owner") &&
+            integrationEnabled(integrationAvailability.data, "ai") && (
+              <LinkButton
+                to="/knowledge"
+                title={t("Conocimiento e IA")}
+                isActive={pathname.startsWith("/knowledge")}
+                expanded={expanded}
+              >
+                <BookOpen className="h-[21px] w-[21px]" />
+              </LinkButton>
+            )}
 
-          {(role === "admin" || role === "owner") && integrationEnabled(integrationAvailability.data, "ai") && <LinkButton
-            to="/agents"
-            title={t("Agentes")}
-            isActive={pathname.startsWith("/agents")}
-            expanded={expanded}
-          >
-            <Bot className="h-[21px] w-[21px] stroke-[2]" />
-          </LinkButton>}
+          {(role === "admin" || role === "owner") &&
+            integrationEnabled(integrationAvailability.data, "ai") && (
+              <LinkButton
+                to="/agents"
+                title={t("Agentes")}
+                isActive={pathname.startsWith("/agents")}
+                expanded={expanded}
+              >
+                <Bot className="h-[21px] w-[21px] stroke-[2]" />
+              </LinkButton>
+            )}
 
           <LinkButton
             to="/contacts"

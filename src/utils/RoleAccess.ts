@@ -77,6 +77,8 @@ export function canAccessPath(
   pathname: string,
 ) {
   if (!role) return false;
+  if (pathname === "/developer-api" || pathname.startsWith("/developer-api/"))
+    return role === "owner";
   if (pathname === "/knowledge" || pathname.startsWith("/knowledge/")) {
     return role === "owner" || role === "admin";
   }
