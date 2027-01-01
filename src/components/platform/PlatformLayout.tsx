@@ -4,6 +4,7 @@ import {
   ArchiveRestore,
   FileSpreadsheet,
   HardDrive,
+  KeyRound,
   LayoutDashboard,
   LogOut,
   ShieldCheck,
@@ -57,6 +58,7 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
   const reportsActive = location.pathname.startsWith("/platform/reports/");
   const wabaHealthActive = location.pathname.includes("/waba-health");
   const automationActive = location.pathname.endsWith("/automation");
+  const apiActive = location.pathname.endsWith("/api-management");
   const storageActive =
     location.pathname === "/platform/storage" ||
     location.pathname.endsWith("/storage");
@@ -116,36 +118,45 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
     try {
       if (value === ALL_TENANTS_VALUE) {
         await navigate({
-          to: storageActive ? "/platform/storage" : "/platform",
+          to: apiActive
+            ? "/platform/api-management"
+            : storageActive
+              ? "/platform/storage"
+              : "/platform",
         });
         return;
       }
 
       await navigate(
-        reportsActive
+        apiActive
           ? {
-              to: "/platform/reports/$organizationId",
+              to: "/platform/$organizationId/api-management",
               params: { organizationId: value },
             }
-          : wabaHealthActive
+          : reportsActive
             ? {
-                to: "/platform/$organizationId/waba-health",
+                to: "/platform/reports/$organizationId",
                 params: { organizationId: value },
               }
-            : automationActive
+            : wabaHealthActive
               ? {
-                  to: "/platform/$organizationId/automation",
+                  to: "/platform/$organizationId/waba-health",
                   params: { organizationId: value },
                 }
-              : storageActive
+              : automationActive
                 ? {
-                    to: "/platform/$organizationId/storage",
+                    to: "/platform/$organizationId/automation",
                     params: { organizationId: value },
                   }
-                : {
-                    to: "/platform/$organizationId",
-                    params: { organizationId: value },
-                  },
+                : storageActive
+                  ? {
+                      to: "/platform/$organizationId/storage",
+                      params: { organizationId: value },
+                    }
+                  : {
+                      to: "/platform/$organizationId",
+                      params: { organizationId: value },
+                    },
       );
     } catch (error) {
       setPendingScope(null);
@@ -232,6 +243,13 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
               {t("Reportes")}
             </Link>
           )}
+          <Link
+            to="/platform/api-management"
+            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] font-medium ${apiActive ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"}`}
+          >
+            <KeyRound className="h-5 w-5" />
+            {t("API Management")}
+          </Link>
           <Link
             to="/platform/storage"
             className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] font-medium ${

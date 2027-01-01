@@ -87,6 +87,11 @@ export default function PlatformOrganizationDetailLayout({
       active: location.pathname.endsWith("/automation"),
     },
     {
+      label: t("API Management"),
+      to: "/platform/$organizationId/api-management" as const,
+      active: location.pathname.endsWith("/api-management"),
+    },
+    {
       label: t("Almacenamiento"),
       to: "/platform/$organizationId/storage" as const,
       active: location.pathname.endsWith("/storage"),

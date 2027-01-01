@@ -20,6 +20,7 @@ import { Route as PlatformIndexRouteImport } from './routes/platform/index'
 import { Route as PlatformStorageRouteImport } from './routes/platform/storage'
 import { Route as PlatformOrganizationsRouteImport } from './routes/platform/organizations'
 import { Route as PlatformOnboardingRouteImport } from './routes/platform/onboarding'
+import { Route as PlatformApiManagementRouteImport } from './routes/platform/api-management'
 import { Route as PlatformOrganizationIdRouteImport } from './routes/platform/$organizationId'
 import { Route as OnboardSetPasswordRouteImport } from './routes/onboard/set-password'
 import { Route as OauthTiktokRouteImport } from './routes/oauth/tiktok'
@@ -51,6 +52,7 @@ import { Route as PlatformOrganizationIdModulePermissionsRouteImport } from './r
 import { Route as PlatformOrganizationIdIntegrationsRouteImport } from './routes/platform/$organizationId/integrations'
 import { Route as PlatformOrganizationIdCampaignControlsRouteImport } from './routes/platform/$organizationId/campaign-controls'
 import { Route as PlatformOrganizationIdAutomationRouteImport } from './routes/platform/$organizationId/automation'
+import { Route as PlatformOrganizationIdApiManagementRouteImport } from './routes/platform/$organizationId/api-management'
 import { Route as PlatformOrganizationIdAgentsRouteImport } from './routes/platform/$organizationId/agents'
 import { Route as OnboardWhatsappTokenRouteImport } from './routes/onboard.whatsapp.$token'
 import { Route as OnboardInstagramCallbackRouteImport } from './routes/onboard.instagram.callback'
@@ -162,6 +164,11 @@ const PlatformOrganizationsRoute = PlatformOrganizationsRouteImport.update({
 const PlatformOnboardingRoute = PlatformOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformApiManagementRoute = PlatformApiManagementRouteImport.update({
+  id: '/api-management',
+  path: '/api-management',
   getParentRoute: () => PlatformRoute,
 } as any)
 const PlatformOrganizationIdRoute = PlatformOrganizationIdRouteImport.update({
@@ -326,6 +333,12 @@ const PlatformOrganizationIdAutomationRoute =
   PlatformOrganizationIdAutomationRouteImport.update({
     id: '/automation',
     path: '/automation',
+    getParentRoute: () => PlatformOrganizationIdRoute,
+  } as any)
+const PlatformOrganizationIdApiManagementRoute =
+  PlatformOrganizationIdApiManagementRouteImport.update({
+    id: '/api-management',
+    path: '/api-management',
     getParentRoute: () => PlatformOrganizationIdRoute,
   } as any)
 const PlatformOrganizationIdAgentsRoute =
@@ -676,6 +689,7 @@ export interface FileRoutesByFullPath {
   '/oauth/tiktok': typeof OauthTiktokRoute
   '/onboard/set-password': typeof OnboardSetPasswordRoute
   '/platform/$organizationId': typeof PlatformOrganizationIdRouteWithChildren
+  '/platform/api-management': typeof PlatformApiManagementRoute
   '/platform/onboarding': typeof PlatformOnboardingRoute
   '/platform/organizations': typeof PlatformOrganizationsRoute
   '/platform/storage': typeof PlatformStorageRoute
@@ -703,6 +717,7 @@ export interface FileRoutesByFullPath {
   '/onboard/instagram/callback': typeof OnboardInstagramCallbackRoute
   '/onboard/whatsapp/$token': typeof OnboardWhatsappTokenRoute
   '/platform/$organizationId/agents': typeof PlatformOrganizationIdAgentsRoute
+  '/platform/$organizationId/api-management': typeof PlatformOrganizationIdApiManagementRoute
   '/platform/$organizationId/automation': typeof PlatformOrganizationIdAutomationRoute
   '/platform/$organizationId/campaign-controls': typeof PlatformOrganizationIdCampaignControlsRoute
   '/platform/$organizationId/integrations': typeof PlatformOrganizationIdIntegrationsRoute
@@ -773,6 +788,7 @@ export interface FileRoutesByTo {
   '/oauth/instagram': typeof OauthInstagramRoute
   '/oauth/tiktok': typeof OauthTiktokRoute
   '/onboard/set-password': typeof OnboardSetPasswordRoute
+  '/platform/api-management': typeof PlatformApiManagementRoute
   '/platform/onboarding': typeof PlatformOnboardingRoute
   '/platform/organizations': typeof PlatformOrganizationsRoute
   '/platform/storage': typeof PlatformStorageRoute
@@ -800,6 +816,7 @@ export interface FileRoutesByTo {
   '/onboard/instagram/callback': typeof OnboardInstagramCallbackRoute
   '/onboard/whatsapp/$token': typeof OnboardWhatsappTokenRoute
   '/platform/$organizationId/agents': typeof PlatformOrganizationIdAgentsRoute
+  '/platform/$organizationId/api-management': typeof PlatformOrganizationIdApiManagementRoute
   '/platform/$organizationId/automation': typeof PlatformOrganizationIdAutomationRoute
   '/platform/$organizationId/campaign-controls': typeof PlatformOrganizationIdCampaignControlsRoute
   '/platform/$organizationId/integrations': typeof PlatformOrganizationIdIntegrationsRoute
@@ -875,6 +892,7 @@ export interface FileRoutesById {
   '/oauth/tiktok': typeof OauthTiktokRoute
   '/onboard/set-password': typeof OnboardSetPasswordRoute
   '/platform/$organizationId': typeof PlatformOrganizationIdRouteWithChildren
+  '/platform/api-management': typeof PlatformApiManagementRoute
   '/platform/onboarding': typeof PlatformOnboardingRoute
   '/platform/organizations': typeof PlatformOrganizationsRoute
   '/platform/storage': typeof PlatformStorageRoute
@@ -902,6 +920,7 @@ export interface FileRoutesById {
   '/onboard/instagram/callback': typeof OnboardInstagramCallbackRoute
   '/onboard/whatsapp/$token': typeof OnboardWhatsappTokenRoute
   '/platform/$organizationId/agents': typeof PlatformOrganizationIdAgentsRoute
+  '/platform/$organizationId/api-management': typeof PlatformOrganizationIdApiManagementRoute
   '/platform/$organizationId/automation': typeof PlatformOrganizationIdAutomationRoute
   '/platform/$organizationId/campaign-controls': typeof PlatformOrganizationIdCampaignControlsRoute
   '/platform/$organizationId/integrations': typeof PlatformOrganizationIdIntegrationsRoute
@@ -978,6 +997,7 @@ export interface FileRouteTypes {
     | '/oauth/tiktok'
     | '/onboard/set-password'
     | '/platform/$organizationId'
+    | '/platform/api-management'
     | '/platform/onboarding'
     | '/platform/organizations'
     | '/platform/storage'
@@ -1005,6 +1025,7 @@ export interface FileRouteTypes {
     | '/onboard/instagram/callback'
     | '/onboard/whatsapp/$token'
     | '/platform/$organizationId/agents'
+    | '/platform/$organizationId/api-management'
     | '/platform/$organizationId/automation'
     | '/platform/$organizationId/campaign-controls'
     | '/platform/$organizationId/integrations'
@@ -1075,6 +1096,7 @@ export interface FileRouteTypes {
     | '/oauth/instagram'
     | '/oauth/tiktok'
     | '/onboard/set-password'
+    | '/platform/api-management'
     | '/platform/onboarding'
     | '/platform/organizations'
     | '/platform/storage'
@@ -1102,6 +1124,7 @@ export interface FileRouteTypes {
     | '/onboard/instagram/callback'
     | '/onboard/whatsapp/$token'
     | '/platform/$organizationId/agents'
+    | '/platform/$organizationId/api-management'
     | '/platform/$organizationId/automation'
     | '/platform/$organizationId/campaign-controls'
     | '/platform/$organizationId/integrations'
@@ -1176,6 +1199,7 @@ export interface FileRouteTypes {
     | '/oauth/tiktok'
     | '/onboard/set-password'
     | '/platform/$organizationId'
+    | '/platform/api-management'
     | '/platform/onboarding'
     | '/platform/organizations'
     | '/platform/storage'
@@ -1203,6 +1227,7 @@ export interface FileRouteTypes {
     | '/onboard/instagram/callback'
     | '/onboard/whatsapp/$token'
     | '/platform/$organizationId/agents'
+    | '/platform/$organizationId/api-management'
     | '/platform/$organizationId/automation'
     | '/platform/$organizationId/campaign-controls'
     | '/platform/$organizationId/integrations'
@@ -1354,6 +1379,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/platform/onboarding'
       preLoaderRoute: typeof PlatformOnboardingRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/platform/api-management': {
+      id: '/platform/api-management'
+      path: '/api-management'
+      fullPath: '/platform/api-management'
+      preLoaderRoute: typeof PlatformApiManagementRouteImport
       parentRoute: typeof PlatformRoute
     }
     '/platform/$organizationId': {
@@ -1571,6 +1603,13 @@ declare module '@tanstack/react-router' {
       path: '/automation'
       fullPath: '/platform/$organizationId/automation'
       preLoaderRoute: typeof PlatformOrganizationIdAutomationRouteImport
+      parentRoute: typeof PlatformOrganizationIdRoute
+    }
+    '/platform/$organizationId/api-management': {
+      id: '/platform/$organizationId/api-management'
+      path: '/api-management'
+      fullPath: '/platform/$organizationId/api-management'
+      preLoaderRoute: typeof PlatformOrganizationIdApiManagementRouteImport
       parentRoute: typeof PlatformOrganizationIdRoute
     }
     '/platform/$organizationId/agents': {
@@ -2179,6 +2218,7 @@ const PlatformOrganizationIdWabaHealthRouteWithChildren =
 
 interface PlatformOrganizationIdRouteChildren {
   PlatformOrganizationIdAgentsRoute: typeof PlatformOrganizationIdAgentsRoute
+  PlatformOrganizationIdApiManagementRoute: typeof PlatformOrganizationIdApiManagementRoute
   PlatformOrganizationIdAutomationRoute: typeof PlatformOrganizationIdAutomationRoute
   PlatformOrganizationIdCampaignControlsRoute: typeof PlatformOrganizationIdCampaignControlsRoute
   PlatformOrganizationIdIntegrationsRoute: typeof PlatformOrganizationIdIntegrationsRoute
@@ -2192,6 +2232,8 @@ interface PlatformOrganizationIdRouteChildren {
 const PlatformOrganizationIdRouteChildren: PlatformOrganizationIdRouteChildren =
   {
     PlatformOrganizationIdAgentsRoute: PlatformOrganizationIdAgentsRoute,
+    PlatformOrganizationIdApiManagementRoute:
+      PlatformOrganizationIdApiManagementRoute,
     PlatformOrganizationIdAutomationRoute:
       PlatformOrganizationIdAutomationRoute,
     PlatformOrganizationIdCampaignControlsRoute:
@@ -2214,6 +2256,7 @@ const PlatformOrganizationIdRouteWithChildren =
 
 interface PlatformRouteChildren {
   PlatformOrganizationIdRoute: typeof PlatformOrganizationIdRouteWithChildren
+  PlatformApiManagementRoute: typeof PlatformApiManagementRoute
   PlatformOnboardingRoute: typeof PlatformOnboardingRoute
   PlatformOrganizationsRoute: typeof PlatformOrganizationsRoute
   PlatformStorageRoute: typeof PlatformStorageRoute
@@ -2223,6 +2266,7 @@ interface PlatformRouteChildren {
 
 const PlatformRouteChildren: PlatformRouteChildren = {
   PlatformOrganizationIdRoute: PlatformOrganizationIdRouteWithChildren,
+  PlatformApiManagementRoute: PlatformApiManagementRoute,
   PlatformOnboardingRoute: PlatformOnboardingRoute,
   PlatformOrganizationsRoute: PlatformOrganizationsRoute,
   PlatformStorageRoute: PlatformStorageRoute,
