@@ -1,3 +1,4 @@
+import Integrations from "@/components/TemplateIntegrations";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button, Input, InputNumber, Modal, Switch, Alert, Select } from "antd";
@@ -112,6 +113,7 @@ export default function PlatformApiManagement({
                 {t("Reserved")}: {row.reserved_credits}
               </div>
               <div className="flex flex-wrap gap-2">
+                <Integrations org={row.organization_id} />
                 <Button onClick={() => setEdit({ row, action: "settings" })}>
                   {t("Access & limits")}
                 </Button>

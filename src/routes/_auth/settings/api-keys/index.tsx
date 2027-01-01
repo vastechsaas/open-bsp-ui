@@ -1,3 +1,4 @@
+import Integrations from "@/components/TemplateIntegrations";
 import SectionBody from "@/components/SectionBody";
 import SectionHeader from "@/components/SectionHeader";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -29,6 +30,9 @@ function ListApiKeys() {
       <SectionHeader title={t("Claves API")} hideBackButton />
 
       <SectionBody>
+        {isOwner && currentAgent?.organization_id && (
+          <Integrations org={currentAgent.organization_id} />
+        )}
         <SectionItem
           title={t("Generar clave API")}
           aside={
