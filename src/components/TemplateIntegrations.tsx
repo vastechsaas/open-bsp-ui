@@ -9,6 +9,7 @@ type Item = {
   name: string;
   status: string;
   admin: boolean;
+  secret: boolean;
   hold: boolean;
   key: string | null;
   revision: string;
@@ -20,11 +21,20 @@ type Item = {
   enabled: boolean;
 };
 type Choice = {
-  action: "create" | "rotate" | "suspend" | "release_hold" | "revoke";
+  action:
+    | "secret"
+    | "renew"
+    | "create"
+    | "rotate"
+    | "suspend"
+    | "release_hold"
+    | "revoke";
   row?: Item;
 };
 const labels = {
-  create: "Register integration",
+  create: "Register public key",
+  secret: "Create client secret",
+  renew: "Rotate secret and activate",
   rotate: "Rotate key",
   suspend: "Suspend",
   release_hold: "Release admin hold",
@@ -43,6 +53,10 @@ export default function Integrations({ org }: { org: string }) {
 function Panel({ org, close }: { org: string; close: () => void }) {
   const uid = useBoundStore((s) => s.ui.user?.id);
   const cache = useQueryClient();
+  const [issued, setIssued] = useState<{
+    client_id: string;
+    client_secret: string;
+  }>();
   const [page, setPage] = useState(1);
   const [log, setLog] = useState<Item>();
   const [choice, setChoice] = useState<Choice>();
@@ -70,6 +84,18 @@ function Panel({ org, close }: { org: string; close: () => void }) {
   const save = useMutation({
     retry: false,
     mutationFn: async ({ action, row }: Choice) => {
+      if (action === "secret" || action === "renew") {
+        const { data } = await supabase
+          .rpc("issue_integration_secret", {
+            p_org: org,
+            p_name: name.trim() || undefined,
+            p_client: row?.id,
+            p_revision: row?.revision,
+          })
+          .throwOnError();
+        setIssued(data as { client_id: string; client_secret: string });
+        return;
+      }
       let modulus: string | undefined;
       if (action === "create" || action === "rotate") {
         const parsed = JSON.parse(key) as Record<string, unknown> | null;
@@ -140,14 +166,28 @@ function Panel({ org, close }: { org: string; close: () => void }) {
       <div className="space-y-3">
         <Alert
           type="info"
-          message="Registration only. OAuth is not connected. New and rotated keys stay suspended. No messages are sent."
+          message="Client secrets issue five-minute test tokens. Public-key registration stays suspended. No messages are sent."
         />
-        {choice ? (
+        {issued ? (
+          <div className="space-y-3 break-all">
+            <strong>Save this secret now. It cannot be shown again.</strong>
+            <p>
+              Client ID: <code>{issued.client_id}</code>
+            </p>
+            <p>
+              Client secret: <code>{issued.client_secret}</code>
+            </p>
+            <p>
+              Store it in your backend secret manager, never in a browser app.
+            </p>
+            <Button onClick={() => setIssued(undefined)}>Done</Button>
+          </div>
+        ) : choice ? (
           <>
             <strong>
               {labels[choice.action]} · {choice.row?.name}
             </strong>
-            {choice.action === "create" && (
+            {(choice.action === "create" || choice.action === "secret") && (
               <Input
                 placeholder="Integration name"
                 maxLength={80}
@@ -167,14 +207,18 @@ function Panel({ org, close }: { org: string; close: () => void }) {
               </label>
             )}
             <p>
-              Pending sends will be held. Rotation retires the previous key.
+              {choice.action === "renew"
+                ? "Rotation activates this client and invalidates its previous secret and tokens."
+                : choice.action === "secret"
+                  ? "Creates an active client. Organization API access must be enabled."
+                  : "Pending sends will be held. Rotation retires the previous key."}
               Revocation cannot be undone. Releasing a hold does not resume
               sending.
             </p>
             {save.isError && (
               <Alert
                 type="error"
-                message="Could not confirm. Check API access, reload the list and use a fresh RSA public key for registration or rotation."
+                message="Could not confirm. Check API access and refresh before retrying. If a secret was lost, rotate it."
               />
             )}
             <Button disabled={save.isPending} onClick={() => choose()}>
@@ -183,7 +227,10 @@ function Panel({ org, close }: { org: string; close: () => void }) {
             <Button
               danger={choice.action === "revoke"}
               loading={save.isPending}
-              disabled={choice.action === "create" && !name.trim()}
+              disabled={
+                (choice.action === "create" || choice.action === "secret") &&
+                !name.trim()
+              }
               onClick={() => save.mutate(choice)}
             >
               Confirm
@@ -211,9 +258,17 @@ function Panel({ org, close }: { org: string; close: () => void }) {
                   }}
                 />
                 {list.isSuccess && (
-                  <Button onClick={() => choose({ action: "create" })}>
-                    Register integration
-                  </Button>
+                  <>
+                    <Button
+                      type="primary"
+                      onClick={() => choose({ action: "secret" })}
+                    >
+                      Create client secret
+                    </Button>
+                    <Button onClick={() => choose({ action: "create" })}>
+                      Register public key
+                    </Button>
+                  </>
                 )}
               </>
             )}
@@ -261,13 +316,18 @@ function Panel({ org, close }: { org: string; close: () => void }) {
                           {row.status !== "revoked" &&
                             (!row.hold || row.admin) && (
                               <>
-                                {row.enabled && (
+                                {row.enabled && !row.hold && (
                                   <Button
                                     onClick={() =>
-                                      choose({ row, action: "rotate" })
+                                      choose({
+                                        row,
+                                        action: row.secret ? "renew" : "rotate",
+                                      })
                                     }
                                   >
-                                    Rotate key
+                                    {row.secret
+                                      ? "Rotate secret"
+                                      : "Rotate key"}
                                   </Button>
                                 )}
                                 <Button
